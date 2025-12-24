@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanya蔡健雅 - 其他</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 视频板块样式 */
+        .video-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 60px 0;
+            margin-top: 40px;
+        }
+        
+        .video-container {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            display: block;
+        }
+        
+        .video-container h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #e74c3c;
+            text-align: center;
+            position: relative;
+        }
+        
+        .video-container h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #e74c3c;
+            border-radius: 2px;
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        
+        /* 表格样式 */
+        .table-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 60px 0;
+            margin-top: 40px;
+        }
+        
+        .table-container {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-height: 600px;
+            overflow-y: auto;
+            margin-bottom: 40px;
+        }
+        
+        .table-container h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #e74c3c;
+            text-align: center;
+            position: relative;
+        }
+        
+        .table-container h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #e74c3c;
+            border-radius: 2px;
+        }
+        
+        .table-container h2 span {
+            font-size: 20px;
+            color: #666;
+            font-weight: normal;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #e74c3c;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        
+        tr:hover {
+            background: rgba(231, 76, 60, 0.05);
+        }
+        
+        /* 综艺样式 */
+        .variety-container {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .variety-container h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #e74c3c;
+            text-align: center;
+            position: relative;
+        }
+        
+        .variety-container h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #e74c3c;
+            border-radius: 2px;
+        }
+        
+        .variety-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .variety-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .variety-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .variety-year {
+            font-size: 24px;
+            font-weight: 700;
+            color: #e74c3c;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .variety-info {
+            flex: 1;
+        }
+        
+        .variety-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .variety-image {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            /* 调整容器内边距 */
+            .video-container, .table-container, .variety-container {
+                padding: 20px;
+            }
+            
+            /* 调整标题大小 */
+            .video-container h2, .table-container h2, .variety-container h2 {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+            
+            /* 视频网格响应式 */
+            .videos-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            /* 表格响应式 */
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            table {
+                min-width: 500px;
+            }
+            
+            th, td {
+                padding: 12px 15px;
+            }
+            
+            /* 综艺列表响应式 */
+            .variety-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .variety-year {
+                font-size: 20px;
+                min-width: auto;
+            }
+            
+            .variety-name {
+                font-size: 18px;
+            }
+            
+            .variety-image {
+                width: 200px;
+                height: 130px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* 进一步调整容器内边距 */
+            .video-container, .table-container, .variety-container {
+                padding: 15px;
+            }
+            
+            /* 进一步调整标题大小 */
+            .video-container h2, .table-container h2, .variety-container h2 {
+                font-size: 20px;
+                margin-bottom: 25px;
+            }
+            
+            /* 视频网格在手机上显示1列 */
+            .videos-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            /* 表格单元格调整 */
+            th, td {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+            
+            /* 综艺列表调整 */
+            .variety-year {
+                font-size: 18px;
+            }
+            
+            .variety-name {
+                font-size: 16px;
+            }
+            
+            .variety-image {
+                width: 180px;
+                height: 120px;
+            }
+            
+            /* 视频播放器模态框调整 */
+            .modal-content {
+                margin: 20px;
+                max-width: calc(100% - 40px);
+            }
+        }
+        
+        /* 导航栏移动端优化 */
+        @media (max-width: 768px) {
+            /* reviews页面导航栏优化 */
+            .reviews-page .nav-links {
+                justify-content: center;
+                gap: 5px;
+                flex-wrap: wrap;
+            }
+            
+            .reviews-page .nav-links li {
+                margin: 0;
+            }
+            
+            .reviews-page .nav-links a {
+                font-size: 16px;
+                padding: 6px 12px;
+                white-space: nowrap;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* reviews页面导航栏手机端进一步优化 */
+            .reviews-page .nav-links {
+                gap: 3px;
+            }
+            
+            .reviews-page .nav-links a {
+                font-size: 14px;
+                padding: 5px 10px;
+            }
+            
+            /* 确保导航栏在小屏幕上不会遮挡内容 */
+            .reviews-page .main-content {
+                padding-top: 120px;
+            }
+        }
+    </style>
+</head>
+<body class="reviews-page">
+    <!-- 音乐背景装饰元素 -->
+    <div class="music-background">
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <!-- 添加更多音符 -->
+    <div class="music-note">♩</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♩</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♩</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♩</div>
+    <!-- 乐器装饰 -->
+    <div class="guitar-shape"></div>
+    <div class="drum-shape"></div>
+    <div class="mic-shape"></div>
+    <div class="piano-keys">
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+    </div>
+</div>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="works.html">作品介绍</a></li>
+                <li><a href="journey.html">创作历程</a></li>
+                <li><a href="awards.html">获得荣誉</a></li>
+                <li><a href="reviews.html" class="active">其他</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 经典MV板块 -->
+            <section class="video-section">
+                <div class="container">
+                    <div class="video-container">
+                        <h2>经典MV</h2>
+                        <div class="videos-grid">
+                            <div class="video-item" data-video="video/别找我麻烦.mp4" data-cover="image/照片40.jpg">
+                                <img src="image/照片40.jpg" alt="别找我麻烦">
+                                <div class="video-title">别找我麻烦</div>
+                            </div>
+                            <div class="video-item" data-video="video/陌生人.mp4" data-cover="image/照片38.jpg">
+                                <img src="image/照片38.jpg" alt="陌生人">
+                                <div class="video-title">陌生人</div>
+                            </div>
+                            <div class="video-item" data-video="video/让浪漫作主.mp4" data-cover="image/照片37.jpg">
+                                <img src="image/照片37.jpg" alt="让浪漫作主">
+                                <div class="video-title">让浪漫作主</div>
+                            </div>
+                            <div class="video-item" data-video="video/遗书.mp4" data-cover="image/照片39.jpg">
+                                <img src="image/照片39.jpg" alt="遗书">
+                                <div class="video-title">遗书</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 经典翻唱板块 -->
+            <section class="video-section">
+                <div class="container">
+                    <div class="video-container">
+                        <h2>经典翻唱</h2>
+                        <div class="videos-grid">
+                            <div class="video-item" data-video="video/当我想你的时候.mp4" data-cover="image/照片42.jpg">
+                                <img src="image/照片42.jpg" alt="当我想你的时候">
+                                <div class="video-title">当我想你的时候</div>
+                            </div>
+                            <div class="video-item" data-video="video/爱情废柴+说好不哭.mp4" data-cover="image/照片41.jpg">
+                                <img src="image/照片41.jpg" alt="爱情废柴+说好不哭">
+                                <div class="video-title">爱情废柴+说好不哭</div>
+                            </div>
+                            <div class="video-item" data-video="video/Someone Like You.mp4" data-cover="image/照片43.jpg">
+                                <img src="image/照片43.jpg" alt="Some Like You">
+                                <div class="video-title">Some Like You</div>
+                            </div>
+                            <div class="video-item" data-video="video/Yellow.mp4" data-cover="image/照片44.jpg">
+                                <img src="image/照片44.jpg" alt="Yellow">
+                                <div class="video-title">Yellow</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 为他人创作板块 -->
+            <section class="table-section">
+                <div class="container">
+                    <div class="table-container">
+                        <h2>为他人创作<span>（仅展示部分）</span></h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>歌曲名称</th>
+                                    <th>职能</th>
+                                    <th>演唱者</th>
+                                    <th>发行时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>为什么乌鸦会像写字台</td>
+                                    <td>作曲</td>
+                                    <td>希林娜依·高</td>
+                                    <td>2024</td>
+                                </tr>
+                                <tr>
+                                    <td>比较幸福</td>
+                                    <td>作曲</td>
+                                    <td>孙燕姿</td>
+                                    <td>2014</td>
+                                </tr>
+                                <tr>
+                                    <td>我留下的一个生活</td>
+                                    <td>作曲</td>
+                                    <td>许茹芸</td>
+                                    <td>2014</td>
+                                </tr>
+                                <tr>
+                                    <td>我</td>
+                                    <td>作曲</td>
+                                    <td>蔡依林</td>
+                                    <td>2012</td>
+                                </tr>
+                                <tr>
+                                    <td>重来</td>
+                                    <td>作词/作曲</td>
+                                    <td>黄小琥</td>
+                                    <td>2011</td>
+                                </tr>
+                                <tr>
+                                    <td>长镜头</td>
+                                    <td>作曲</td>
+                                    <td>那英</td>
+                                    <td>2011</td>
+                                </tr>
+                                <tr>
+                                    <td>踮起脚尖爱</td>
+                                    <td>作曲</td>
+                                    <td>洪佩瑜</td>
+                                    <td>2011</td>
+                                </tr>
+                                <tr>
+                                    <td>多少</td>
+                                    <td>作词/作曲</td>
+                                    <td>陈奕迅</td>
+                                    <td>2009</td>
+                                </tr>
+                                <tr>
+                                    <td>对爱渴望</td>
+                                    <td>作曲</td>
+                                    <td>杨宗纬</td>
+                                    <td>2008</td>
+                                </tr>
+                                <tr>
+                                    <td>别怕</td>
+                                    <td>作曲</td>
+                                    <td>谢霆锋</td>
+                                    <td>2005</td>
+                                </tr>
+                                <tr>
+                                    <td>向左转向右转</td>
+                                    <td>作曲</td>
+                                    <td>梁静茹</td>
+                                    <td>2003</td>
+                                </tr>
+                                <tr>
+                                    <td>我们都爱</td>
+                                    <td>作曲</td>
+                                    <td>林忆莲</td>
+                                    <td>2002</td>
+                                </tr>
+                                <tr>
+                                    <td>别去打扰他的心</td>
+                                    <td>作词/作曲</td>
+                                    <td>张惠妹</td>
+                                    <td>2002</td>
+                                </tr>
+                                <tr>
+                                    <td>等等</td>
+                                    <td>作曲</td>
+                                    <td>王菲</td>
+                                    <td>2001</td>
+                                </tr>
+                                <tr>
+                                    <td>打错了</td>
+                                    <td>作曲</td>
+                                    <td>王菲</td>
+                                    <td>2001</td>
+                                </tr>
+                                <tr>
+                                    <td>起了毛球</td>
+                                    <td>作曲</td>
+                                    <td>莫文蔚</td>
+                                    <td>2000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 参加综艺板块 -->
+            <section class="table-section">
+                <div class="container">
+                    <div class="variety-container">
+                        <h2>参加综艺</h2>
+                        <div class="variety-list">
+                            <div class="variety-item">
+                                <div class="variety-year">2025</div>
+                                <div class="variety-info">
+                                    <div class="variety-name">亚洲新声</div>
+                                </div>
+                                <img src="image/照片45.jpg" alt="亚洲新声" class="variety-image">
+                            </div>
+                            <div class="variety-item">
+                                <div class="variety-year">2024</div>
+                                <div class="variety-info">
+                                    <div class="variety-name">有歌2024</div>
+                                </div>
+                                <img src="image/照片46.jpg" alt="有歌2024" class="variety-image">
+                            </div>
+                            <div class="variety-item">
+                                <div class="variety-year">2015</div>
+                                <div class="variety-info">
+                                    <div class="variety-name">金星脱口秀</div>
+                                </div>
+                                <img src="image/照片47.jpg" alt="金星脱口秀" class="variety-image">
+                            </div>
+                            <div class="variety-item">
+                                <div class="variety-year">2014-2015</div>
+                                <div class="variety-info">
+                                    <div class="variety-name">中国好歌曲第一季/第二季</div>
+                                </div>
+                                <img src="image/照片48.png" alt="中国好歌曲第一季/第二季" class="variety-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 视频播放器模态框 -->
+    <div id="videoModal" class="video-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="closeBtn" class="close-btn">×</span>
+            </div>
+            <div class="modal-body">
+                <video id="modalVideo" width="100%" height="auto" controls>
+                    <source id="videoSource" src="" type="video/mp4">
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频播放功能 -->
+    <script>
+        const videoItems = document.querySelectorAll('.video-item');
+        const videoModal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+        const videoSource = document.getElementById('videoSource');
+        const closeBtn = document.getElementById('closeBtn');
+
+        // 打开视频模态框
+        videoItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const videoSrc = item.getAttribute('data-video');
+                
+                // 只有当视频源不同时才重新加载
+                if (videoSource.getAttribute('src') !== videoSrc) {
+                    videoSource.setAttribute('src', videoSrc);
+                    modalVideo.load();
+                }
+                
+                videoModal.style.display = 'block';
+            });
+        });
+
+        // 关闭视频模态框
+        document.getElementById('closeBtn').addEventListener('click', () => {
+            modalVideo.pause();
+            videoModal.style.display = 'none';
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                modalVideo.pause();
+                videoModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

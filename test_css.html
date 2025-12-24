@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>CSS File Content Test</h1>
+    <div id="css-content"></div>
+    
+    <script>
+        // Fetch the CSS file and display its content
+        fetch('style.css')
+            .then(response => response.text())
+            .then(text => {
+                const cssContent = document.getElementById('css-content');
+                cssContent.innerHTML = '<pre>' + text.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>';
+                
+                // Search for the modified turntable styles
+                const turntableRegex = /\.turntable\s*\{[^}]*max-width\s*:\s*400px[^}]*\}/g;
+                const matches = text.match(turntableRegex);
+                if (matches) {
+                    console.log('Found modified turntable styles:', matches);
+                    alert('CSS modifications found! The server is providing the updated file.');
+                } else {
+                    console.log('Modified turntable styles not found');
+                    alert('CSS modifications not found. Please check server configuration.');
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching CSS file:', error);
+                alert('Error fetching CSS file: ' + error.message);
+            });
+    </script>
+</body>
+</html>

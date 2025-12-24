@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创作历程 - Tanya蔡健雅</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 创作历程页面专用样式 */
+        .journey-container {
+            padding: 150px 0 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title h1 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .journey-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .journey-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .journey-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .journey-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .section-image {
+            flex: 0 0 300px;
+            height: auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .journey-section:hover .section-image img {
+            transform: scale(1.05);
+        }
+
+        .section-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .section-content h2 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            overflow-y: auto;
+            max-height: 300px;
+            padding-right: 10px;
+        }
+
+        /* 独立制作板块特殊样式 */
+        .journey-section.independent {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .journey-section.independent .section-image {
+            flex: none;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .journey-section.independent .section-text {
+            max-height: 500px;
+            width: 100%;
+        }
+
+        /* 滚动条样式 */
+        .section-text::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .section-text::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+        }
+
+        .section-text::-webkit-scrollbar-thumb {
+            background: rgba(231, 76, 60, 0.5);
+            border-radius: 4px;
+        }
+
+        .section-text::-webkit-scrollbar-thumb:hover {
+            background: rgba(231, 76, 60, 0.7);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            /* 调整容器内边距 */
+            .journey-container {
+                padding: 120px 20px 50px;
+            }
+            
+            /* 调整页面标题 */
+            .page-title h1 {
+                font-size: 42px;
+                letter-spacing: 1px;
+            }
+            
+            /* 调整历程板块布局 */
+            .journey-sections {
+                gap: 40px;
+            }
+            
+            /* 调整历程章节样式 */
+            .journey-section {
+                flex-direction: column !important;
+                padding: 20px;
+                gap: 20px;
+            }
+            
+            /* 调整图片尺寸 */
+            .section-image {
+                flex: none;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            /* 调整标题字体大小 */
+            .section-content h2 {
+                font-size: 28px;
+                text-align: center;
+            }
+            
+            /* 调整正文字体大小 */
+            .section-text {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* 进一步调整容器内边距 */
+            .journey-container {
+                padding: 100px 15px 40px;
+            }
+            
+            /* 进一步调整页面标题 */
+            .page-title h1 {
+                font-size: 36px;
+                letter-spacing: 1px;
+            }
+            
+            /* 调整历程板块间距 */
+            .journey-sections {
+                gap: 30px;
+            }
+            
+            /* 调整历程章节内边距 */
+            .journey-section {
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            /* 调整图片最大宽度 */
+            .section-image {
+                max-width: 100%;
+            }
+            
+            /* 调整标题字体大小 */
+            .section-content h2 {
+                font-size: 24px;
+            }
+            
+            /* 调整正文字体大小和行高 */
+            .section-text {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+            
+            /* 调整独立制作板块的图片宽度 */
+            .journey-section.independent .section-image {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 音乐背景装饰元素 -->
+    <div class="music-background">
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <!-- 添加更多音符 -->
+    <div class="music-note">♩</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♩</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♩</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♩</div>
+    <!-- 乐器装饰 -->
+    <div class="guitar-shape"></div>
+    <div class="drum-shape"></div>
+    <div class="mic-shape"></div>
+    <div class="piano-keys">
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+    </div>
+</div>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="works.html">作品介绍</a></li>
+                <li><a href="journey.html" class="active">创作历程</a></li>
+                <li><a href="awards.html">获得荣誉</a></li>
+                <li><a href="reviews.html">其他</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <div class="journey-container">
+        <!-- 页面标题 -->
+        <div class="page-title">
+            <h1>Tanya's Journey</h1>
+        </div>
+
+        <!-- 创作历程板块 -->
+        <div class="journey-sections">
+            <!-- 早年经历 -->
+            <div class="journey-section">
+                <div class="section-image">
+                    <img src="image/照片29.jpg" alt="早年经历">
+                </div>
+                <div class="section-content">
+                    <h2>早年经历</h2>
+                    <div class="section-text">
+                        <p>1975年蔡健雅出生于新加坡，祖籍江苏，中学时期，蔡健雅开始上女校，中学毕业后，蔡健雅考入新加坡理工学院研读工商管理研究。</p>
+                        <p>蔡健雅自幼在一个单亲家庭中长大。儿时的她很是顽皮，经常逃课。不过她有着天生的一副好嗓子，还经常参加一些歌唱比赛，因此她在学生时代便是出名的校园歌手。那时，她每次因顽皮而被惩罚，都是要当众唱一首歌曲。甚至有一次，她因逃课而被校长惩罚，最后也是用唱歌来替代。之后，一次偶然让她得到了勤工俭学的机会，跟随乐队到酒吧咖啡店驻唱。这也让蔡健雅很开心，因为她一个月便能拿到8000元的报酬。有一天排练时，蔡健雅突然对一首歌曲产生了新想法，她提出希望能更改编曲；没想到，她的话却激怒了一位男生队友，这位队友以她“就是一个女生，不懂音乐”来打击她。猛然被人当头一棒，蔡健雅的自信心遭到重创，第二天她便买来吉他、和弦书，开始闷头搞创作。结果，她在短短三个月的时间内创作了30多首歌曲。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 事业起步 -->
+            <div class="journey-section">
+                <div class="section-image">
+                    <img src="image/照片28.jpg" alt="事业起步">
+                </div>
+                <div class="section-content">
+                    <h2>事业起步</h2>
+                    <div class="section-text">
+                        <p>1997年8月，蔡健雅发行个人首张音乐专辑《Bored》，从而在新加坡正式出道；该专辑是一张全英文专辑，发行后迅速获得唱片公司的青睐；整张专辑的主打音乐风格是犀锐的民谣摇滚，冷艳而又充满着英伦风味，昭示了她年轻而又早熟的个人思想；而其中的歌曲也被许茹芸、伊能静等歌手改编翻唱并选录于各自的音乐专辑中，这也让蔡健雅获得了宝丽金唱片的合约，有了发行华语音乐专辑的机会。</p>
+                        <p>1999年1月，蔡健雅发行个人首张普通话专辑《呼吸》；在该专辑中，她包揽了7首歌曲的创作，部分制作、弹奏，以及所有的和音，而更具吸引力的还属她那感性的唱腔，好似在诉说身边事一般；12月，在新加坡发行个人第二张英文专辑《Luck》，其中包括由陶喆制作的歌曲《The Wicked Signs of Trying to Be A Superstar》。2000年，蔡健雅所属的宝丽金唱片并入环球音乐集团旗下；3月，发行个人第二张普通话专辑《记念》。</p>
+                        <p>2001年4月，蔡健雅发行个人第三张普通话音乐专辑《I Do Believe》；该专辑在新加坡和美国洛杉矶两地录制，蔡健雅也在专辑上花了许多心思；在收歌时，她与作词人姚谦、林夕、徐世珍等人多方沟通，因此词曲比她过往的音乐专辑吻合了很多；整张专辑无论在音乐风格和主题方面都比较一致，也比较阳光、开心，没有上张音乐专辑《记念》那么忧郁。12月，发行个人首张精选专辑《默契》；其中收录了13首从蔡健雅昔日的三张音乐专辑中挑选出的作品，包括《呼吸》、《你的温度》、《可以爱你真好》等歌曲；另外三首初次发行的曲目中，收录曲《Two of us》写的正是蔡健雅自己的爱情故事，《默契》是姚谦为她量身定做的作品；而《It's your chance》则是蔡健雅为王菲创作的歌曲《打错了》的英文原曲；之后，她与环球音乐集团正式结束合约，而该专辑也成为了其与该公司合作的最后一张音乐专辑。</p>
+                        <p>2002年，在新加坡发行英语专辑《Jupiter》；该专辑收录了蔡健雅翻唱的曾获得格莱美奖“最佳摇滚歌曲奖”的英文作品《Drops Of Jupiter》（原唱为美国摇滚乐队Train）、广为传唱的英文歌曲《Yellow》（原唱为酷玩乐队）；在该专辑中，蔡健雅尝试了更多曲风及更多元的编曲，也展现出她除了流行摇滚、民谣风格以外更多音乐面向的可能，预见了她日后的音乐风格转变。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 获得关注 -->
+            <div class="journey-section">
+                <div class="section-image">
+                    <img src="image/照片27.jpg" alt="获得关注">
+                </div>
+                <div class="section-content">
+                    <h2>获得关注</h2>
+                    <div class="section-text">
+                        <p>2003年，蔡健雅正式签约华纳音乐集团成为旗下歌手，并于6月6日发行个人第四张普通话音乐专辑《陌生人》，该专辑亦是她与华纳唱片签约后推出的首张音乐专辑，并以探讨现代都市男女爱情为主题；蔡健雅认为，所有人都是从陌生人开始，这是一个起点，可能之后就会成为好朋友、情人等，陌生人是所有人的一个起点，因此将该专辑命名为“陌生人”；在该专辑中，她一人包办了7首歌曲的创作；与以往音乐专辑中那股对爱情抱以洒脱、干脆的风格不同，该专辑中的蔡健雅饰演了一个被爱情任意伤害却又无路可走的“小女人”角色；曲目方面，专辑首支主打歌曲《无底洞》的创作灵感来源于现代年轻人寻找爱情方式的变化，其主题也与“网络爱情”有关；而另一首歌曲《陌生人》则描述了恋人在分手时的心态；该专辑具有时代感与都会感，让城市中的痛彻心扉，感同身受；为了切合专辑主题并与宣传环境相契，唱片公司还特地发动了网络宣传，而蔡健雅也于专辑发行当日举办了一场个人歌曲发布会。7月6日，在淡水渔人码头举办个人演唱会，这也是她举办的个人首场演唱会。此外，她还推出了个人翻唱音乐单曲《沙滩》，该曲翻唱自陶喆原唱的同名歌曲《沙滩》，而她的翻唱也获得了原唱本人的认可。</p>
+                        <p>2004年，蔡健雅参与制作梁咏琪推出的个人音乐专辑《归属感》，并为她创作了《归属感》、《回不来》、《抱紧你》三首歌曲。12月，推出与孙燕姿合作演唱的歌曲《原点》，这也是二人的首次合作，该曲主要讲述了两个好朋友同时爱上一个男人的故事。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 独立制作 -->
+            <div class="journey-section independent">
+                <div class="section-image">
+                    <img src="image/照片31.jpg" alt="独立制作">
+                </div>
+                <div class="section-content">
+                    <h2>独立制作</h2>
+                    <div class="section-text">
+                        <p>2005年1月7日，蔡健雅发行个人第五张音乐专辑《双栖动物》，整张专辑的音乐架构以蔡健雅的音乐创作出发，以她与作词人小寒的合作为主线，搭配着姚谦、彭学斌、杜鑫、萧贺硕等创作人的音乐作品，交出了兼具都会氛围与市场取向的十余首歌曲；专辑中，收录曲《下一次爱情来的时候》和《再见》都是典型的“蔡健雅式慢热型情歌”，另一首歌曲《优先权》这样刻画普通都市人情绪的作品仍然表现出积极乐观的健康姿态，而歌曲《尘埃》则稍微例外地显现出美式另类吉他流行音乐风格的气息。</p>
+                        <p>6月2日，在出道十周年之际发行个人第二张精选专辑《T-Time》；专辑采用蔡健雅英文名“Tanya”的第一个字母“T”，与英语中的“Tea-time”（下午茶时光）谐音，将该精选专辑定名为“T-time”，同时代表“Tanya的时光”，也有“下午茶”的谐音意义。10月，与华纳唱片正式解约。</p>
+                        <p>结束合约后，蔡健雅与母亲合资成立了“天一娱乐有限公司”（Tangy Music Entertainment LP Singapore），开始独立制作阶段。2007年5月，与亚神音乐正式签约，但她仅仅只是举办了一场签约会，显得十分低调。10月19日，发行个人第六张个人音乐专辑《Goodbye & Hello》，由此开始转变个人风格；该专辑是蔡健雅加盟亚神音乐后推出的首张音乐专辑，由她独立制作并创作；推出该专辑前，蔡健雅经历了一段时间的事业迷茫期，由于在新加坡的一切太过熟悉，而原先的唱片公司也坚持让她继续走悲情路线，渴望突破的她突然在一个星期内做出决定，只身前往中国台湾寻求发展机会，并制作该专辑；而在创作该专辑的过程中，蔡健雅一天便能创作四到五首歌曲；从这张专辑开始，蔡健雅与过去的自己“Say Goodbye”，然后用崭新的自己与听众“Say Hello”；总的来说，该专辑是张云淡风轻，不着一力的音乐作品，也是最靠近蔡健雅的一张音乐专辑。</p>
+                        <p>7月29日，发行个人现场音乐专辑《My Space》，其中收录了蔡健雅同年1月北京小型演唱会的现场录音和三首歌曲小样作品；因为蔡健雅不太爱打字，所以选择了音乐性比较强的音乐空间“Myspace”，作为她跟听众交流的渠道，她的很多歌曲都在“Myspace”上首发，而她也希望通过该专辑将自己的歌曲带入听众的生活中，也希望听众能够走进自己的音乐世界，因此该专辑取名为“My Space”。</p>
+                        <p>2009年8月19日，发行个人第七张录音室专辑《若你碰到他》，该专辑共收录了《轮流转》、《红色高跟鞋》、《若你碰到他》等10首歌曲，是蔡健雅在获得两座台湾金曲奖后发行的首张全创作音乐专辑；该专辑从封面便已透出了都会气息和中产情调；2011年11月，她同步发行了个人第八张录音室专辑《说到爱》和英文音乐专辑《Just Say So》，这两张音乐专辑均由蔡健雅创作并亲自制作；为了这两张音乐专辑，蔡健雅亲自前往美国洛杉矶参与录音、编曲等事宜。在这两张音乐专辑中，中文专辑《说到爱》展示出了蔡健雅与以往太不一样的风貌，整张专辑里只有两首歌曲的歌词非蔡健雅所写，因此该专辑完全贴近了她的生活状态，仿佛在用音乐写日记；在该专辑中，听众除了可以听到她在音乐层面上的升华外，更可以发现专辑对于“爱”的思考在不断延伸且更为连贯，或者说整张专辑诉说着一个完整的故事，并立体地展示出当时的蔡健雅那份吐露在创作中的大气与成熟，令人在聆听中多了一份关于爱的思考。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 稳步发展 -->
+            <div class="journey-section">
+                <div class="section-image">
+                    <img src="image/照片32.jpg" alt="稳步发展">
+                </div>
+                <div class="section-content">
+                    <h2>稳步发展</h2>
+                    <div class="section-text">
+                        <p>2013年9月24日，发行个人第九张录音室专辑《天使与魔鬼的对话》。2015年，11月，发行个人第十张录音室专辑《失语者》，首次尝试运用实验电子的音乐形式，2018年12月21日，发行个人第十一张录音室专辑《我要给世界最悠长的湿吻》。</p>
+                        <p>2021年8月，发行个人第十二张录音室专辑《DEPART》；2024年4月，蔡健雅首张戏剧音乐设计专辑《不够善良的我们》上线。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

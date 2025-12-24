@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanya蔡健雅 - 音乐旅程</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 音乐背景装饰元素 -->
+    <div class="music-background">
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <!-- 添加更多音符 -->
+    <div class="music-note">♩</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♩</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♩</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♩</div>
+    <!-- 乐器装饰 -->
+    <div class="guitar-shape"></div>
+    <div class="drum-shape"></div>
+    <div class="mic-shape"></div>
+    <div class="piano-keys">
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+    </div>
+</div>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="works.html">作品介绍</a></li>
+                <li><a href="journey.html">创作历程</a></li>
+                <li><a href="awards.html">获得荣誉</a></li>
+                <li><a href="reviews.html">其他</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 左侧黑胶唱片区域 -->
+            <div class="vinyl-section">
+                <div class="turntable">
+                    <div class="vinyl-record">
+                        <img id="vinylImage" src="image/照片2.jpg" alt="蔡健雅">
+                    </div>
+                    <div class="tonearm" id="tonearm" style="transform: rotate(30deg);"></div>
+                </div>
+            </div>
+
+            <!-- 右侧内容区域 -->
+            <div class="content-section">
+                <!-- 歌手介绍 -->
+                <div class="artist-info">
+                    <p>蔡健雅(Tanya Chua)，1975年1月28日出生于新加坡，祖籍中国江苏省，现定居于台湾。华语流行乐女歌手、词曲作者、音乐制作人。</p>
+                    <div class="artist-details">
+                        <div><strong>星座：</strong>水瓶座</div>
+                        <div><strong>血型：</strong>B型</div>
+                        <div><strong>身高：</strong>160cm</div>
+                        <div><strong>唱片公司：</strong>亚神音乐</div>
+                        <div><strong>擅长乐器：</strong>吉他、钢琴、口琴、Benjo、Sitar、鼓</div>
+                        <div><strong>毕业院校：</strong>新加坡理工学院、美国音乐学院</div>
+                    </div>
+                </div>
+
+                <!-- 经典作品 -->
+                <div class="works-section">
+                    <h2>经典作品</h2>
+                    <div class="works-grid">
+                        <!-- 歌曲1 -->
+                        <div class="work-item" data-album="image/照片3.jpg" data-audio="audio/红色高跟鞋.mp3">
+                            <h3>红色高跟鞋</h3>
+                            <p class="album">专辑《若你碰到他》</p>
+                            <p class="lyric">“该怎么去形容你最贴切，拿什么跟你作比较才算特别”</p>
+                            <button class="play-btn" onclick="playMusic(this)">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+
+                        <!-- 歌曲2 -->
+                        <div class="work-item" data-album="image/照片4.jpg" data-audio="audio/Letting Go.mp3">
+                            <h3>Letting Go</h3>
+                            <p class="album">专辑《说到爱》</p>
+                            <p class="lyric">“I'm letting go，我终于舍得为你放开手”</p>
+                            <button class="play-btn" onclick="playMusic(this)">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+
+                        <!-- 歌曲3 -->
+                        <div class="work-item" data-album="image/照片5.jpg" data-audio="audio/失语者.mp3">
+                            <h3>失语者</h3>
+                            <p class="album">专辑《失语者》</p>
+                            <p class="lyric">“我们总在爱情里死不悔改”</p>
+                            <button class="play-btn" onclick="playMusic(this)">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+
+                        <!-- 歌曲4 -->
+                        <div class="work-item" data-album="image/照片6.jpg" data-audio="audio/达尔文.mp3">
+                            <h3>达尔文</h3>
+                            <p class="album">专辑《Goodbye & Hello》</p>
+                            <p class="lyric">“懂的永恒，得要我们，进化成更好的人”</p>
+                            <button class="play-btn" onclick="playMusic(this)">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+
+                        <!-- 歌曲5 -->
+                        <div class="work-item" data-album="image/照片6.jpg" data-audio="audio/空白格.mp3">
+                            <h3>空白格</h3>
+                            <p class="album">专辑《Goodbye & Hello》</p>
+                            <p class="lyric">“我想你是爱我的，我猜你也舍不得”</p>
+                            <button class="play-btn" onclick="playMusic(this)">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+
+                        <!-- 歌曲6 -->
+                        <div class="work-item" data-album="image/照片4.jpg" data-audio="audio/别找我麻烦.mp3">
+                            <h3>别找我麻烦</h3>
+                            <p class="album">专辑《说到爱》</p>
+                            <p class="lyric">“乌云乌云快走开”</p>
+                            <button class="play-btn" onclick="playMusic(this)">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+
+                        <!-- 歌曲7 -->
+                        <div class="work-item" data-album="image/照片7.jpg" data-audio="audio/Beautiful Love.mp3">
+                            <h3>Beautiful Love</h3>
+                            <p class="album">专辑《T TIME》</p>
+                            <p class="lyric">“我失去过，更珍惜拥有”</p>
+                            <button class="play-btn" onclick="playMusic(this)">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+
+                        <!-- 歌曲8 -->
+                        <div class="work-item" data-album="image/照片8.jpg" data-audio="audio/陌生人.mp3">
+                            <h3>陌生人</h3>
+                            <p class="album">专辑《陌生人》</p>
+                            <p class="lyric">“一朵云能载多少思念的寄托”</p>
+                            <button class="play-btn" onclick="playMusic(this)">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+                        <!-- 更多歌曲按钮 -->
+                        <div class="work-item more-songs">
+                            <a href="https://music.163.com/#/artist?id=7214" target="_blank" class="vinyl-button">
+                                <div class="vinyl-icon">🎵</div>
+                                <div class="vinyl-text">点击此处收听更多歌曲</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Live现场板块 -->
+    <section class="live-section">
+        <div class="container">
+            <h2>Live现场</h2>
+            <div class="live-container">
+                <div class="live-videos">
+                    <div class="video-item" data-video="video/十万毫升泪水live.mp4" data-cover="image/照片9.jpg">
+                        <img src="image/照片9.jpg" alt="十万毫升泪水live">
+                        <div class="video-title">十万毫升泪水live</div>
+                    </div>
+                    <div class="video-item" data-video="video/金曲串烧.mp4" data-cover="image/照片10.jpg">
+                        <img src="image/照片10.jpg" alt="金曲串烧">
+                        <div class="video-title">金曲串烧</div>
+                    </div>
+                    <div class="video-item" data-video="video/达尔文live.mp4" data-cover="image/照片11.jpg">
+                        <img src="image/照片11.jpg" alt="达尔文live">
+                        <div class="video-title">达尔文live</div>
+                    </div>
+                    <div class="video-item" data-video="video/空白格live.mp4" data-cover="image/照片12.jpg">
+                        <img src="image/照片12.jpg" alt="空白格live">
+                        <div class="video-title">空白格live</div>
+                    </div>
+                    <div class="video-item" data-video="video/红色高跟鞋live.mp4" data-cover="image/照片13.jpg">
+                        <img src="image/照片13.jpg" alt="红色高跟鞋live">
+                        <div class="video-title">红色高跟鞋live</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频播放器模态框 -->
+    <div id="videoModal" class="video-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="closeBtn" class="close-btn">×</span>
+            </div>
+            <div class="modal-body">
+                <video id="modalVideo" width="100%" height="auto" controls>
+                    <source id="videoSource" src="" type="video/mp4">
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        let currentAudio = null;
+        let isPlaying = false;
+        let vinylImage = document.getElementById('vinylImage');
+        let tonearm = document.getElementById('tonearm');
+        let vinylRecord = document.querySelector('.vinyl-record');
+
+        function playMusic(button) {
+            const workItem = button.parentElement;
+            const audioSrc = workItem.dataset.audio;
+            const albumImg = workItem.dataset.album;
+
+            // 暂停当前播放的音频
+            if (currentAudio && currentAudio.src !== audioSrc) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                resetAllButtons();
+            }
+
+            // 创建或获取音频对象
+            if (!currentAudio || currentAudio.src !== audioSrc) {
+                currentAudio = new Audio(audioSrc);
+                currentAudio.onended = function() {
+                    isPlaying = false;
+                    button.classList.remove('playing');
+                    resetTurntable();
+                };
+            }
+
+            // 切换播放/暂停状态
+            if (isPlaying) {
+                currentAudio.pause();
+                isPlaying = false;
+                button.classList.remove('playing');
+                resetTurntable();
+            } else {
+                currentAudio.play();
+                isPlaying = true;
+                button.classList.add('playing');
+                activateTurntable(albumImg);
+            }
+        }
+
+        function resetAllButtons() {
+            document.querySelectorAll('.play-btn').forEach(btn => {
+                btn.classList.remove('playing');
+            });
+        }
+
+        function activateTurntable(albumImg) {
+            // 切换图片
+            vinylImage.src = albumImg;
+            // 旋转唱片
+            vinylRecord.style.animation = 'spin 20s linear infinite';
+            // 移动唱臂
+            tonearm.style.transform = 'rotate(-15deg)';
+        }
+
+        function resetTurntable() {
+            // 停止旋转
+            vinylRecord.style.animation = 'none';
+            // 唱臂复位
+            tonearm.style.transform = 'rotate(30deg)';
+        }
+    </script>
+
+    <!-- 视频播放功能 -->
+    <script>
+        const videoItems = document.querySelectorAll('.video-item');
+        const videoModal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+        const videoSource = document.getElementById('videoSource');
+        const closeBtn = document.getElementById('closeBtn');
+
+        // 打开视频模态框
+        videoItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const videoSrc = item.getAttribute('data-video');
+                
+                // 只有当视频源不同时才重新加载
+                if (videoSource.getAttribute('src') !== videoSrc) {
+                    videoSource.setAttribute('src', videoSrc);
+                    modalVideo.load();
+                }
+                
+                videoModal.style.display = 'block';
+            });
+        });
+
+        // 关闭视频模态框
+        document.getElementById('closeBtn').addEventListener('click', () => {
+            modalVideo.pause();
+            videoModal.style.display = 'none';
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                modalVideo.pause();
+                videoModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

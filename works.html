@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品介绍 - Tanya蔡健雅</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 作品介绍页面专用样式 */
+        .works-container {
+            padding: 150px 0 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title h1 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-title p {
+            font-size: 20px;
+            color: #666;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* 专辑介绍小标题样式 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: #333;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 唱片架样式 */
+        .record-shelf {
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .shelf-level {
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        /* 更时尚的唱片架设计 */
+        .shelf-level::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -20px;
+            right: -20px;
+            height: 15px;
+            background: linear-gradient(to right, #3d2a22, #5c3e34, #3d2a22);
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 唱片架支架 */
+        .shelf-level::before {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            left: 10%;
+            width: 8px;
+            height: 80px;
+            background: linear-gradient(to bottom, #5c3e34, #3d2a22);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .shelf-level:nth-child(even)::before {
+            left: 90%;
+        }
+
+        .record-row {
+            display: flex;
+            gap: 30px;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 增大唱片大小 */
+        .record-item {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* 增加唱片的错落感 */
+        .record-item:nth-child(1) {
+            transform: rotate(-8deg) translateY(-10px);
+        }
+
+        .record-item:nth-child(2) {
+            transform: rotate(3deg) translateY(-5px);
+        }
+
+        .record-item:nth-child(3) {
+            transform: rotate(-5deg);
+        }
+
+        .record-item:nth-child(4) {
+            transform: rotate(6deg) translateY(-8px);
+        }
+
+        .record-item:nth-child(5) {
+            transform: rotate(-4deg) translateY(-12px);
+        }
+
+        .record-item:nth-child(6) {
+            transform: rotate(2deg) translateY(-6px);
+        }
+
+        .record-item:hover {
+            transform: scale(1.15) rotate(0deg) translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 1);
+        }
+
+        .record-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .record-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 响应式设计 - 作品介绍页面 */
+        @media (max-width: 768px) {
+            /* 调整唱片行布局 */
+            .record-row {
+                flex-wrap: wrap;
+                gap: 20px;
+                padding: 0 20px;
+            }
+            
+            /* 调整唱片大小 */
+            .record-item {
+                width: 120px;
+                height: 120px;
+            }
+            
+            /* 简化唱片变换效果 */
+            .record-item:nth-child(1),
+            .record-item:nth-child(2),
+            .record-item:nth-child(3),
+            .record-item:nth-child(4),
+            .record-item:nth-child(5),
+            .record-item:nth-child(6) {
+                transform: rotate(0deg) translateY(0);
+                margin-bottom: 20px;
+            }
+            
+            /* 调整唱片架样式 */
+            .record-shelf {
+                gap: 60px;
+            }
+            
+            .shelf-level {
+                padding-bottom: 30px;
+            }
+            
+            /* 调整唱片架支架 */
+            .shelf-level::before {
+                height: 60px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* 进一步调整唱片大小 */
+            .record-item {
+                width: 100px;
+                height: 100px;
+            }
+            
+            /* 调整唱片行间距 */
+            .record-row {
+                gap: 15px;
+            }
+            
+            /* 调整唱片架间距 */
+            .record-shelf {
+                gap: 50px;
+            }
+            
+            /* 调整唱片架支架 */
+            .shelf-level::before {
+                height: 50px;
+            }
+        }
+        
+        /* 模态窗口响应式优化 */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 15% auto;
+            }
+            
+            .modal-cover {
+                max-width: 200px;
+            }
+            
+            .modal-title {
+                font-size: 24px;
+            }
+            
+            .modal-tracks h3 {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .modal-content {
+                width: 98%;
+                padding: 15px;
+                margin: 20% auto;
+            }
+            
+            .modal-cover {
+                max-width: 150px;
+            }
+            
+            .modal-title {
+                font-size: 20px;
+            }
+            
+            .modal-date {
+                font-size: 14px;
+            }
+            
+            .modal-tracks li {
+                font-size: 14px;
+            }
+            
+            .modal-description {
+                font-size: 15px;
+            }
+        }
+
+        /* 唱片光泽效果 */
+        .record-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .record-item:hover::after {
+            left: 100%;
+        }
+
+        /* 悬浮窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .close:hover, .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-album-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .modal-cover {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .modal-date {
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-tracks {
+            margin-bottom: 20px;
+        }
+
+        .modal-tracks h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 5px;
+        }
+
+        .modal-tracks ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .modal-tracks li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .modal-description {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #444;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .modal-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .modal-link a {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            font-weight: 600;
+        }
+
+        .modal-link a:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- 音乐背景装饰元素 -->
+    <div class="music-background">
+        <div class="music-note">♪</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♩</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♩</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♩</div>
+        <!-- 乐器装饰 -->
+        <div class="guitar-shape"></div>
+        <div class="drum-shape"></div>
+        <div class="mic-shape"></div>
+        <div class="piano-keys">
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="works.html" class="active">作品介绍</a></li>
+                <li><a href="journey.html">创作历程</a></li>
+                <li><a href="awards.html">获得荣誉</a></li>
+                <li><a href="reviews.html">其他</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="works-container">
+        <div class="page-title">
+            <h1>Tanya's Albums</h1>
+            <p>点击查看专辑详情</p>
+        </div>
+
+        <div class="record-shelf">
+            <!-- 第一层唱片架 -->
+            <div class="shelf-level">
+                <div class="record-row">
+                    <div class="record-item" data-album-id="1">
+                        <img src="image/照片26.jpg" alt="不够善良的我们：戏剧音乐设计专辑">
+                    </div>
+                    <div class="record-item" data-album-id="2">
+                        <img src="image/照片16.jpg" alt="DEPART">
+                    </div>
+                    <div class="record-item" data-album-id="3">
+                        <img src="image/照片14.jpg" alt="我要给世界最悠长的湿吻">
+                    </div>
+                    <div class="record-item" data-album-id="4">
+                        <img src="image/照片5.jpg" alt="失语者">
+                    </div>
+                    <div class="record-item" data-album-id="5">
+                        <img src="image/照片15.jpg" alt="天使与魔鬼的对话">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二层唱片架 -->
+            <div class="shelf-level">
+                <div class="record-row">
+                    <div class="record-item" data-album-id="6">
+                        <img src="image/照片21.jpg" alt="Just Say So">
+                    </div>
+                    <div class="record-item" data-album-id="7">
+                        <img src="image/照片4.jpg" alt="说到爱">
+                    </div>
+                    <div class="record-item" data-album-id="8">
+                        <img src="image/照片3.jpg" alt="若你碰到他">
+                    </div>
+                    <div class="record-item" data-album-id="9">
+                        <img src="image/照片23.jpg" alt="My Space">
+                    </div>
+                    <div class="record-item" data-album-id="10">
+                        <img src="image/照片6.jpg" alt="Goodbye & Hello">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第三层唱片架 -->
+            <div class="shelf-level">
+                <div class="record-row">
+                    <div class="record-item" data-album-id="11">
+                        <img src="image/照片7.jpg" alt="T-TIME">
+                    </div>
+                    <div class="record-item" data-album-id="12">
+                        <img src="image/照片25.jpg" alt="双栖动物">
+                    </div>
+                    <div class="record-item" data-album-id="13">
+                        <img src="image/照片8.jpg" alt="陌生人">
+                    </div>
+                    <div class="record-item" data-album-id="14">
+                        <img src="image/照片22.jpg" alt="Jupiter">
+                    </div>
+                    <div class="record-item" data-album-id="15">
+                        <img src="image/照片18.jpg" alt="I Do Believe">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第四层唱片架 -->
+            <div class="shelf-level">
+                <div class="record-row">
+                    <div class="record-item" data-album-id="16">
+                        <img src="image/照片19.jpg" alt="记念">
+                    </div>
+                    <div class="record-item" data-album-id="17">
+                        <img src="image/照片20.jpg" alt="LUCK">
+                    </div>
+                    <div class="record-item" data-album-id="18">
+                        <img src="image/照片24.jpg" alt="Tanya 蔡健雅">
+                    </div>
+                    <div class="record-item" data-album-id="19">
+                        <img src="image/照片17.jpg" alt="Bored">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加jQuery库 -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- 悬浮窗 -->
+    <div id="albumModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-album-info" id="modalAlbumInfo">
+                <!-- 专辑详细信息将通过JavaScript动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 专辑数据
+        const albums = [
+            {
+                id: 1,
+                name: "不够善良的我们：戏剧音乐设计专辑",
+                cover: "image/照片26.jpg",
+                date: "2024-04-12",
+                tracks: [
+                    "Bloom Again",
+                    "Hey Hey You",
+                    "Rebecca",
+                    "亲爱的纠缠",
+                    "和解",
+                    "芬兰距离",
+                    "找一个假想敌",
+                    "赤道上",
+                    "日复一日",
+                    "Love You for You",
+                    "芬兰的拥抱",
+                    "情欲",
+                    "跟你说一件事…",
+                    "善良的我们",
+                    "Hey Hey You(Demo Ver.)"
+                ],
+                description: "如果心有余裕，谁不希望善良？蔡健雅×葛大为以人为镜 挑动内心深处的自省 影集《不够善良的我们》由徐誉庭编、导，搭配黄金卡司林依晨、许玮甯、贺军翔携手演出。不仅演员阵容亮眼，随着一波波预告释出，蔡健雅首度跨界为戏剧量身制作的戏剧配乐也引发戏迷讨论，纷纷留言敲碗希望能早日听到完整音源。蔡健雅耗时两年时间打磨，亲身参与与导演一起读本，缜密地了解故事脉络与角色背景，以求更精准地打造整部影集的戏剧音乐，徐誉庭更赞誉「蔡健雅是最适合《不够善良的我们》戏剧音乐设计的创作人！」随着影集即将上映，蔡健雅正式宣告以「配乐家」的新身份，带着全新音乐作品——《不够善良的我们：戏剧音乐设计专辑》回归，抢先释出首波单曲〈善良的我们〉，引领剧迷揭开戏剧的神秘面纱。〈善良的我们〉邀请金曲作词人葛大为填词，赤裸描写生而为人的劣性，正视由爱而生的欲望与妒心。恨或爱的背后都关乎占有，那两者之间又有什么差别？〈善良的我们〉同时身负影集片尾曲，承接观众观影情绪的核心关键，歌曲留下自由解读的空间，蔡健雅让整首歌的配器精简地只留下一部钢琴，像是将旧有的包袱掏空，在空无一物的内心进行最坦诚的告解，历经修复与自省，用新的自己再面对人生。",
+                link: "https://music.163.com/#/album?id=190872218"
+            },
+            {
+                id: 2,
+                name: "DEPART",
+                cover: "image/照片16.jpg",
+                date: "2021-08-12",
+                tracks: [
+                    "全部的所有",
+                    "旧情歌",
+                    "Bluebirds",
+                    "我要给世界最悠长的湿吻",
+                    "不完美人生指南",
+                    "出走",
+                    "自洽",
+                    "无人知晓",
+                    "离线地图",
+                    "Letting Go"
+                ],
+                description: "许一次未知的出走 走一回世界的巡游 窥视未知、正视已知、对话天地苍穹 世界偌大 仍有迹可循 共感而生的绝美价值 暌违三年 蔡健雅用一把木吉他 创出最繁复的极简 造出极大胆的缜密 用音乐记录世界巨变时刻 借自身近观人类休戚与共 首次包办全专木吉他编曲、谱曲、自弹自唱及录音工程 金奖配乐大师Ricky Ho助阵 编写电影级旷世配乐 “A painting is music you can see, and music is a painting you can hear.”-Miles Davis 用音乐共生 与艺术同在 跨越领域 超越距离 各创各的璀璨生花 音乐与艺术的应和 意象概念碰撞创作 当给予世界一个湿吻后，蔡健雅体悟到了人们都应诚心接纳世界给予的一切，无论好坏；也因为发生了未知的骤变，人们才知道，站在世界面前人们有多么渺小，而我们只能回到自己的空间，开始习惯自言自语、检视过去、审视利弊，在仅有的空间开启与世界的对话。当改变成为了一种必然，蔡健雅也身处其中，她开始拿起木吉他，藉由音符试想放肆出走，游历所有想要企及的一隅，也因为如此，蔡健雅发现在筹备专辑的过程当中不自觉藉由这样的方式疗愈自己。当我们能掌握的太少，瞬息万变的又不可控，唯一不被左右的只剩自己的初心。蔡健雅深谙能向世界发出讯息的就是她的音乐，整张专辑包办了全专谱曲创作，并邀请到老搭档，同时也是金曲保证的葛大为、小寒、周耀辉加上蔡健雅自己为整张专辑歌曲填词，为了让创作人更能了解歌曲背后的意涵，她亲自跟每位作词人沟通专辑主体跟创作理念，才得到了整张专辑如此完整契合的词曲搭配。值得注意的是，这是蔡健雅首次包揽了整张专辑的谱曲、编曲、木吉他弹奏及在自宅录音室完成所有录音，而她这次选择舍弃便利的计算机人工技术，回归到音乐本质上的音色体现，将乐器本应有的原样如实呈现，也因为如此，专辑内除了他人作词的作品无法与demo共享外，绝大部分歌曲歌词、编曲、曲调皆是当初蔡健雅创作的demo原始保留，甚至人声都是保留至最后成品中，更显蔡健雅音乐创作地位的不可取代性。除此之外，蔡健雅更与金奖配乐大师Ricky Ho合作，对于这位曾经凭借「赛德克・巴莱」获得金马奖最佳原创电影音乐及金曲奖最佳专辑制作人奖的大师，蔡健雅与他在音乐上有着相当奇妙的美感默契，也因为他的加入，让整张专辑的画面感与艺术性升华到不同以往的殿堂级高度。『DEPART』这张专辑对于蔡健雅来说，更像是往内出走，唤醒内心重回初衷的自我探索，也让所有听者能够藉由载体穿越到重返初始的蔡健雅。",
+                link: "https://music.163.com/#/album?id=129645056"
+            },
+            {
+                id: 3,
+                name: "我要给世界最悠长的湿吻",
+                cover: "image/照片14.jpg",
+                date: "2018-12-21",
+                tracks: [
+                    "舞步",
+                    "离线地图",
+                    "我要给世界最悠长的湿吻",
+                    "半途",
+                    "遗书",
+                    "喘一口气",
+                    "À La Folie",
+                    "Déjà Vu",
+                    "看不见的城市",
+                    "原谅"
+                ],
+                description: "这趟时间，短的是际遇，长的是人生… 谁能预知下一秒… 我，期待它的来临。Tanya 蔡健雅 2018大碟《我要给世界最悠长的湿吻》；沉淀3年 蔡健雅拥抱全新生活节奏用音乐诚实面对完美/不完美 每一面的自己 10首为你我和世界写的歌 唱出对现下人生最自在的感受 给这世界 也给自己一个最悠长的湿吻《我要给世界最悠长的湿吻》是张「自我对话」的专辑。Tanya 蔡健雅用10首歌聊聊未发行专辑这三年的自己，这张由「我」Tanya 第一人称作为出发点的专辑，她的想法、她的态度、她的安全感、她的质量、她的心… 等多层次进化的过程。去鼓励坚强，去面对脆弱，去解释不安，去拥抱快乐，去享受现下的所有，才能前进未知的心理状态，因为用最简单与真诚的方式去整理自己，所以更难。蔡健雅的歌声与创作曾经为大家梳理过情感的起承转合，现下，她想舒缓的和你体验分别属于自己的共感力量。蔡健雅在音乐上的专业度、前延性、创作力与感动指数，是大家所高度认同的，在2015年11月挑战自己的实验专辑《失语者》发行，Tanya充分挑战自身对音乐的舒适圈和带领乐迷进入华语流行的新维度。2018年《我要给世界最悠长的湿吻》专辑，Tanya携手安栋共同制作，藉由三首抒情歌与七首节奏歌曲，真诚、轻松、直接的告诉你，她的现在。你，是否忘记诚实的面对，害怕去听听心里的叨絮…。来，一起refresh 我们的心…，能量自体小宇宙。",
+                link: "https://music.163.com/#/album?id=74946019"
+            },
+            {
+                id: 4,
+                name: "失语者",
+                cover: "image/照片5.jpg",
+                date: "2015-11-13",
+                tracks: [
+                    "异类的同类",
+                    "活着是最好的死亡",
+                    "失语者",
+                    "菲林",
+                    "谜",
+                    "猫鼠游戏",
+                    "先生有事吗",
+                    "偷窥秀",
+                    "一克拉",
+                    "粉末"
+                ],
+                description: "我们拥有太多方式表达 却忘了怎么说话 究竟是你我都开不了口 还是这个世界让我们都失去言语 睽违两年全新作品【失语者】，突破过往熟悉的都会疗伤氛围，Tanya以前所未见的音乐风格与叙事方式，大刀阔斧展现专辑新气象。不再局限于情爱世界悲欢情绪，由内层往外围扩散，Tanya试图探讨当前环境对新世代生活的冲击与翻转。当生活智能越高端，被电子科技制约的我们，生活却愈见封闭密锁，情感不再交流，世界开始失温。Tanya说：「这张专辑没有天使了，只剩魔鬼，大家都不知不觉走进冷漠的世界，失去人与人之间的接触与沟通。」因此Tanya决定运用实验电子的音乐形式，来隐喻环境疏离隔绝的景象，像是时下生活的缩影。为了尽显Tanya对社会的观察与剖析，首次将专辑全交由知名作词人小寒掌舵侧写。一直以来Tanya认为小寒是最懂得她的旋律里想要说怎样的故事的创作人，专辑收录的10首新品浓缩了人类现况的各类状态，小寒精确地传达出Tanya心中的真实世界，默契绝佳的两人连手打造《失语者》这张概念完整鲜明的作品。制作专辑时Tanya每次都会问自己：「我还想说什么？」持续寻找新鲜灵感的她，首度尝试冷调电音乐风，在演唱与制作层面带来了极大的转变，为了体现人们在崩离酷冷世界里被冰封的温度与暖意，Tanya也刻意琢磨唱歌口气，以中低音唱腔表达内心本质的独白，更深层更贴近专辑的内涵。这次Tanya首度参与全编曲制作，『写歌时不知道会是这样的过程，一直不停地跳跃思考，制作、编曲过程其实是很惊恐，不断的自我怀疑，也已经不知道什么才是更好的。』Tanya这么形容这次让她极度崩溃的录制过程。「这张专辑就像黑洞，太多未知的可能性，但却更让人想要试着从中找回自己。」几度丧失自信萌生放弃念头的她，在顽强好胜心与不服输个性驱使下，Tanya成功征战制作瓶颈与难关，自我淬炼，终于端出一张精彩可期颠覆自我的全新作品。力求突破的Tanya构思整张专辑时，期望向上攀升扩大音乐的格局与视野，改变以往单枪匹马独立制作的模式，首次邀请大陆知名音乐人安栋共同操盘制作。当随性派遇上学院派，力求完美严谨的两人，数度为了制作细节各持己见，双方不厌其烦持续『砍掉重练』，在精益求精不断琢磨下，最终自称完美地递交出一张『对得起自己』的绝佳专辑。从词曲创作、制作编曲，广邀全球各地德、英、美、日、中等国际乐坛优秀音乐人齐心合作，奋力激荡出既前卫又有前瞻性的音乐风格。凡事亲力亲为的Tanya更前往英国，与曾任 Lana Del Ray、Blur、Tiësto、Florence + the Machine的母带后期制作工程师John Davis合作。Tanya企图透过电气迷耀的音乐器象，象征现时人们生活的电子世代，专辑多元精彩，展现前所未见的创作底蕴。",
+                link: "https://music.163.com/#/album?id=3377350"
+            },
+            {
+                id: 5,
+                name: "天使与魔鬼的对话",
+                cover: "image/照片15.jpg",
+                date: "2013-09-24",
+                tracks: [
+                    "极光",
+                    "单恋曲",
+                    "费洛蒙",
+                    "天使与魔鬼的对话",
+                    "Easy Come Easy Go",
+                    "唱衰",
+                    "坠落",
+                    "被驯服的象",
+                    "十万毫升泪水",
+                    "Keep Breathing"
+                ],
+                description: "曾经以为 只需要一个念头 就可以让自己重新恢复到最乐观明亮的自己 但是 你们也像我一样 观察过自己的不安 不快乐甚至崩溃吗？现在的我 已经可以让悲观与乐观同时共存在身上 因为我终于正视那些黑暗 一层 一层地。全新专辑【天使与魔鬼的对话】面对极端的自我 浓烈的 未曾宣泄的 终于都告诉你们了 “这是我出道以来，最坦诚的一张专辑。” 新作【天使与魔鬼的对话】诉说主题层次更深更广，含括生活、爱情、自然、生命省思等等，不仅抒发自己生活与情感心境，也能让既定族群情感有所转移、得到抚慰。全新专辑邀集乐坛优秀词人共同合作，编曲方面更与顶尖乐手合作，呈现绝佳音乐魅力与品味。再度担纲创作人/制作人的角色之下，她的音乐贴近自己的理想，也更能让乐迷听到真实的细腻。“我知道那些在黑暗时刻出现的微小声音都是最重要的暗示，于是我不再忽略，并且勇敢地去追寻。”专辑中收录的歌曲内容也都随着Tanya的生活和内在想法同步律动着，作品中有叙述剖析内心后的自白，有对于感情的来去以更随缘的态度接受的洒脱，当然也有情歌做为剖析爱情的最佳武器，入耳不忘的旋律与演唱搭配平实而犀利的歌词总是让人屡屡印象深刻。曲序的安排上也有相当大胆的尝试，从对话的概念出发，让天使与魔鬼在脑海中不停交错，像是人生的起伏一样，忧喜参半。她一个人远赴美国完成录音与编曲，对于混音和后制更是全心全力，或许也是说得更深入了，自己也更投入了。不论音乐再多，时间走的再快，我们心里都会有一个属于蔡健雅的位置，也只有她，能用一首一首的新作替换那些无法取代的感动。",
+                link: "https://music.163.com/#/album?id=2668159"
+            },
+            {
+                id: 6,
+                name: "Just Say So",
+                cover: "image/照片21.jpg",
+                date: "2011-11-18",
+                tracks: [
+                    "Let's Get Together",
+                    "Just Say So",
+                    "Make It for Real",
+                    "Carousel",
+                    "Back Into My Life",
+                    "More Than Anyone",
+                    "Never Before ",
+                    "See You Again",
+                    "Game With Fate",
+                    "Key to Happiness",
+                    "Friends"
+                ],
+                description: "2011冬 诚挚献礼 谈情说爱第一人选 蔡健雅Tanya 2011遨游音乐世界真心力作 「说到爱」+「Just Say So」重量级中英文创作双专辑 喜欢蔡健雅的朋友们可以好好享受「双倍蔡健雅」了！这个冬天，Tanya除了带来全新国语 创作专辑「说到爱」，更一并推出筹备多时的全新英文创作专辑「Just Say So」。发行英文专辑一直是个Tanya心中的梦想，这次能够与国语专辑一起发行，Tanya非常开心，而英文专辑里无论曲风或是演唱方式，都呈现了与中文专辑不同的风情，整张专辑流畅自在，如同置身异国旅程之中，又像是公路电影般，画面感十足，喜欢Tanya的朋友们，这次除了国语专辑，也千万别错过了Tanya久违的英文专辑，双重感受不同的蔡健雅。全创作。全制作。完全蔡健雅 集结11首全新英文单曲 蔡健雅Tanya Chua 第三张英文创作专辑「Just Say So」",
+                link: "https://music.163.com/#/album?id=96316796"
+            },
+            {
+                id: 7,
+                name: "说到爱",
+                cover: "image/照片4.jpg",
+                date: "2011-11-18",
+                tracks: [
+                    "说到爱",
+                    "不知所以然",
+                    "可爱",
+                    "旧行李",
+                    "便利贴",
+                    "别找我麻烦",
+                    "多米诺",
+                    "Letting Go",
+                    "爱我很简单",
+                    "下次见"
+                ],
+                description: "说到爱 一百部电影也定义不了 一万首情歌也解释不完 但或许 一个温暖的拥抱就可以2011冬 诚挚献礼 谈情说爱第一人选 蔡健雅Tanya 2011遨游音乐世界真心力作「说到爱」+「Just Say So」重量级中英文创作双专辑 该是拥抱的时候了。爱，是现在进行式。专辑「说到爱」虽然以爱为名，但并不限于爱情，而是放大视野、但回归内心，对亲人、对朋友，对有形无形的世界宇宙；爱，或许难以解释、无从定义，却无时无刻都存在于我们身边。爱，有太多故事可以说。Tanya说: 「爱，应当是现在进行式。此时此刻，就是最适合拥抱的时候。拥抱这个世界、珍惜我们所爱的人。」现在听Tanya正好。经历了生活种种，Tanya2011年所推出的全新国语创作专辑『说到爱』，更为真实呈现了Tanya现下的所见所感，比起过去专辑总以情歌为主，『说到爱』里囊括亲情、友情、世界等多样的题材与音乐风格，为这张专辑增添了不少新鲜色彩。『说到爱』似乎是一趟丰盛的探索之旅，开启了我们对爱的再思考，用多样的观点，以不同的角度，重新体会人类生命里万万不可缺少的元素：爱。此次出击，Tanya不仅在音乐内容上寻求突破，在造型上也以崭新装扮现身。挥别以往帅气利落的风格，换了浏海的发型、穿起长裙，Tanya的转变瞬间立现，举手投足间显现浪漫妩媚的风情。随着生命历程不断的扩展与累积，现在的Tanya胜于过往，增添了更多的自信美，美是由心而外持续绽放，自信则是美丽持续进化的动力，全新样貌，全心出发，现在的Tanya是最让人耳目一新的时刻。Tanya的音乐一向予人浓浓的“空间感”和“都会感”，为了提升MV视觉的电影层次，特邀两位新锐电影导演陈宏一（花吃了那女孩、消失打看）、傅天余（带我去远方）合力执导Tanya新歌。同时也藉由风格迥异、观点独具的男女导演，分别挖掘Tanya歌曲里的底层情感和心理思绪，让音乐与影像结合更为紧密。对Tanya来说，这也是新的尝试和新的改变，也看见了不同镜头语言下另一面的Tanya。",
+                link: "https://music.163.com/#/album?id=21250"
+            },
+            {
+                id: 8,
+                name: "若你碰到他",
+                cover: "image/照片3.jpg",
+                date: "2009-08-19",
+                tracks: [
+                    "轮流转",
+                    "谁",
+                    "抛物线",
+                    "红色高跟鞋",
+                    "男人",
+                    "生锈游乐场",
+                    "救生圈",
+                    "若你碰到他",
+                    "自由落体",
+                    "Only Love"
+                ],
+                description: "爱情全观创作人 蔡健雅Tanya 10首体验生活 勾勒人生的真实创作 地球上住着很多人，有些人我们认识，有些人我们不认识，“有几个共同朋友”，“要不要加为好友”，熟悉了，亲密了，然后，等到爱情终结了，双方又将回到，陌生的初始状态。如果就像六度分隔理论说的，“我与世界上任何一个陌生人的中间距离不会超过六个人！”真的是这样吗？穿梭在人群中的你、我、他，没有人能预知，我们明天还会遇见谁。《若你碰到他》是蔡健雅获得19届金曲奖最佳女演唱人及最佳制作人奖项后发行的第一张全创作录音室专辑，虽然前一张《Goodbye & Hello》专辑获得市场好评与乐界肯定，但随之而来的压力与惶恐，让Tanya面临创作上的瓶颈，期望在音乐上有所突破、厌倦重复的Tanya，却同时在心里头酝酿一些冒险的、突破以往的玩音乐的想法。新专辑《若你碰到他》就是一张Tanya最具实验性质和冒险玩乐的专辑。有别以往的音乐创作的方式，专辑制作过程是一次新鲜体验，促使Tanya这玩音乐的原始动机，就是网络音乐平台My Space。喜欢在网络上分享音乐、认识各地音乐人的Tanya，因缘际会下结识了住在纽约的贝斯手Whynot Jansveld，透过i chat从互不相识到很快在网络上建立起惺惺相惜的友谊。相谈甚欢的两人，在Tanya一句“你愿不愿意跟一位你不懂语言的歌手一起创作？ ”邀约下，旋即展开音乐上的合作。在贝斯手参与后，不甘安于现状的Tanya脑海中又兴起了一个更具挑战性的想法，“何不就透过网络在纽约组个Band来完成这张专辑呢？ ”，在这样的念头驱使下，一场跨越国界的音乐实验之旅就展开了。《若你碰到他》10首从生活中淬炼而出的作品，深具国际观的视野与深厚丰沛的创作，展现了Tanya更丰富、更全观的音乐格局。邀集国际知名乐手合作编曲、混音、后制，专辑充满了国际感与都会感，除了大家熟悉的抒情歌曲外，作品也展现了Tanya在创作、制作、演唱更臻成熟的一面。在台湾地区虽然没有预购，但是网站上销售讯息短短上架十天，在台湾知名音像销售网站博客来的CD销售榜上已经拿下实时销售的冠军，网络上的前期活动也已经有超过2000位的歌迷下单购买，对于好成绩蔡健雅非常开心，也希望在最近比较低弥的生活环境中，利用歌声给所有人生活上的温暖与力量。对Tanya来说，这是一张全新体验的专辑，“现在回头来看这一路专辑录制到完成的过程，感觉就像和多年认识的好友一起玩音乐一样，即使有着空间、时间的距离，却没有陌生的感觉，有志一同的创造出这么有趣的音乐，我玩得很尽兴，也玩得很过瘾，这是非常非常难忘的一次经验，就像是历经一场有趣的音乐冒险之旅！”",
+                link: "https://music.163.com/#/album?id=21252"
+            },
+            {
+                id: 9,
+                name: "My Space",
+                cover: "image/照片23.jpg",
+                date: "2008-07-29",
+                tracks: [
+                    "越来越不懂",
+                    "达尔文",
+                    "The Blower's Daughter",
+                    "Change the World",
+                    "空白格",
+                    "记念",
+                    "思念",
+                    "呼吸",
+                    "Is It Over Now?",
+                    "依赖",
+                    "对爱渴望",
+                ],
+                description: "谢谢你们 让我能够用音乐表达自己 也许我的歌曾经进入你的生命 现在也欢迎你来到我的生活裡… 更认识我 Tanya一直是我们音乐与爱情的关键字 我们都因為Tanya更认识爱情 更了解自己 这一次 藉由纯净的吉他 与诚挚的歌声 我们可以更认识TANYA [限量限定记念盘]  1Book+1CD现场Acoustic之最&原创Demo极品+3首Tanya手写经典吉他简谱 特别收录 TANYA现场首度曝光创作「思念」 ",
+                link: "https://music.163.com/#/album?id=21255"
+            },
+            {
+                id: 10,
+                name: "Goodbye & Hello",
+                cover: "image/照片6.jpg",
+                date: "2005-01-07",
+                tracks: [
+                    "达尔文",
+                    "Goodbye & Hellow",
+                    "当你离开的时候",
+                    "空白格",
+                    "越来越不懂",
+                    "如果你爱我",
+                    "化学实验",
+                    "It's True",
+                    "晨间新闻",
+                    "走过的路",
+                    "达尔文Ⅱ进化版",
+                ],
+                description: "一段恋爱让蔡健雅走过人生另一个阶段，也促成『Goodbye & Hello』专辑的诞生。 一段偶然相遇的恋情，却让蔡健雅刻骨铭心。随着2人相识关系越来越深，对对方的依存就越紧，不安、猜忌和占有也跟着日益扩大，「一段充斥太多的问号和没有答案的感情，就是一段不舒服的感情。」然而，在毫无预警情况下，那人就这么凭空消失，蔡健雅再也找不到他，如同首支MV「当你离开的时候」描绘的情节，整个人像被掏空似的无法正常生活，也始终不愿相信曾经亲密如此相知的爱情就此平白无故地消逝了。这张专辑的歌曲几乎都是在结束恋情之后写下的，整整有8个月的时间蔡健雅沉溺于热恋期，「热恋期耶，哪有时间写歌啊？！哈，」蔡健雅以一惯爽朗的口吻响应工作人员。所有创作的源头起于悲伤痛苦的开始，才能激发出蔡健雅写作的本能。挥别恋情后，她藉由写歌抒发这段感情带给她的创痛和遗憾。「专辑所有歌曲都是为了那一个人而创作的，光是要承认这一点，换是以前的我想都别想，因为不想让对方有任何理由可以骄傲，哈！」这段伤痛深刻的爱情，成就了这张专辑。当然不光是爱情，透过此张专辑也能嗅到，蔡健雅对新生活改变的所思所想。以熟女角度探索城市爱情为主轴的专辑，11首充满现代生活气味的作品，完全呈现爱情关系的心情周期。恋人热爱期的甜蜜与敏锐(化学实验)，争吵期的无奈与猜测 (空白格)，分手期的茫然与失重(当你离开的时候)，过渡期的自我安慰与解嘲 (It’s True)，疗伤期的豁达与开朗 (Goodbye & Hello )，以及痊愈期的冷静与平淡 (达尔文)。这张专辑不仅仅是蔡健雅个人爱情故事的呈现，其实也道尽所有都会男女穿梭爱情的心情写照。2007年是蔡健雅全新、丰盛的一年，更是梦想起飞的起点，正如全新创作专辑名为『Goodbye & Hello』一样，挥别过往，对以前说Goodbye，往前探索，对未来说声Hello。过去一年，蔡健雅历经生命中几次重大转变：离开合作10年之久的经纪公司、从熟悉的城市新加坡搬迁至台湾、结束一段刻骨铭心的爱情、加盟新东家开创新音乐事业、首次担起专辑制作人大任...，这些生命过程的转弯与改向，对创作力旺盛的她而言，不仅代表蔡健雅积极面对生命中的挑战与试炼，也象征个人音乐路途前进的历程。专辑中11首创作，代表着11种蔡健雅体认人生见证爱情的生活态度。",
+                link: "https://music.163.com/#/album?id=21257"
+            },
+            {
+                id: 11,
+                name: "T-TIME",
+                cover: "image/照片7.jpg",
+                date: "2006-06-02",
+                tracks: [
+                    "Beautiful Love",
+                    "深信不疑",
+                    "路口",
+                    "无底洞",
+                    "双栖动物",
+                    "陌生人",
+                    "假想敌",
+                    "沙滩",
+                    "原点",
+                    "障眼法",
+                    "过动儿",
+                    "二手烟",
+                    "夜盲症",
+                    "失乐园",
+                    "优先权",
+                    "记念",
+                    "呼吸",
+                    "可以爱你真好",
+                    "你的温度",
+                    "Yellow",
+                    "True Colors",
+                    "True Love",
+                    "好无聊",
+                    "你快走开",
+                    "My Colour TV Set",
+                    "T-time",
+                ],
+                description: "采用Tanya名字的第一个字母T象征意义和Tea-time的谐音，将精选辑名称订为T-time，同时代表是Tanya时光，也有下午茶的谐音意义，让Tanya音乐中舒服轻松的特质，让人放松Relax 的感觉带出，同时下午茶也是朋友之间亲密谈心时光，爱情的抱怨和安慰都在这个时刻进行，吻合Tanya歌曲中唱尽各式感情观的都会特质。五首新歌，刻意的不给任何方向，于是就有了五种不同方向的表现。每一种都是Tanya，我们这才发现，原来那个向来被定位为都会女性情歌代言人的蔡健雅，是这么多元并且复杂难懂。在这张专辑中的五首新歌，她不但和马毓芬、钟成虎、偲菘、陈绮贞、姚谦、FIR阿沁等人合作，更有自己的全新创作。她可以完美诠释优秀创作人的作品，天生歌姬唱功令人叹为观止；也可以用她丰沛的创作力，交出令人刮目相看的作品 ，多变的唱腔和创作内容，直接登上华人女性创作歌手第一把交椅。在Tanya即将迈向音乐创作第十年的这个时候，T time新歌+精选的诞生不但是蔡健雅Tanya在音乐上的重整与回顾，更象征了一个心境上的转折；Tanya：说这是我人生和音乐的一个路口，我们在她侃侃而谈的眼神中，预见了下一个十年的全新Tanya。在这次的新专辑中并不同于一般的精选辑一样，这张精选辑对Tanya来说代表不但是过去音乐历程的总结更代表的是一个全新Tanya的萌芽，从抗拒公司的做这张精选辑的提案到欣然同意发行这张精选辑，对Tanya来说在内心的确经过一番心情上的转折，所以带着这些到底要不要出精选辑的问号，Tanya在去年的十一月只身前往印度南部的Mysore也是Ashtanga瑜珈的发源地去拜见一位高龄90岁的瑜珈宗师，这趟的印度之行不但让Tanya的瑜珈等级更往上提升，更重要的是在印度旅游的为期五周的日子里，Tanya在心情上也做了很大的调整，在此之前Tanya心中充满了歌手与创作人之间身份的挣扎、想在唱片圈生存和想做自己的矛盾…她下定决心，从印度回来之后，要在下一张专辑找回自己，做自己想做的音乐。对此Tanya说： 印度之行可说是这张精选辑发行的最大推手，我想现在的Tanya已经可以面对所有之前自己在音乐上所面临的矛盾和挑战，所以也请所有的歌迷和我一起来回顾所有Tanya的音乐，当然也可以从我的五首新歌中听到即将在大家面前呈现的“全新蔡健雅”。",
+                link: "https://music.163.com/#/album?id=21262"
+            },
+            {
+                id: 12,
+                name: "双栖动物",
+                cover: "image/照片25.jpg",
+                date: "2005-01-05  ",
+                tracks: [
+                    "双栖动物",
+                    "假想敌",
+                    "一分钟追悔",
+                    "优先权",
+                    "下一次爱情来的时候",
+                    "再见",
+                    "二手烟",
+                    "尘埃",
+                    "坐立不安",
+                    "失忆症",
+                    "原点",
+                ],
+                description: "这张专辑的音乐架构以Tanya的创作出发，与作词人小寒的最佳组合为主线，搭配姚谦、彭学斌、杜鑫、萧贺硕等词曲创作人的优秀作品，交出了兼具都会氛围与市场取向的10首歌曲。除了Tanya本身完全参与制作过程，《陌生人》专辑的黄金阵容黄韵仁、Kenn .C、Adam延续制作，并加入黄怡、Jim Lee、华纳音乐总监陈建宁联手打造新的音乐方向，营造Tanya强烈的音乐专属性，同时更兼顾市场商业性。“双栖动物”的曲式明显大器，旋律直接动人，以钢琴为主轴搭配弦乐的配置将Tanya的声音魅力完全突显，情感层面描写人心“双栖”的状态点出现代爱情现象，跳脱一般情歌意境走向，却又同时兼顾商业传唱度，《双栖动物》势将成为蔡健雅的最新代表作。此次专辑特别制作Tanya与孙燕姿首度合唱作品“原点”，词曲旋律与制作丰富了整张专辑的商业通俗性。Tanya与孙燕姿的音乐质感，在国语流行乐坛各占领不同的位置，首次音乐上的合作打造全新音乐空间，将蔡健雅的音乐感动力扩展至更宽广与年轻化的层面。",
+                link: "https://music.163.com/#/album?id=21271"
+            },
+            {
+                id: 13,
+                name: "陌生人",
+                cover: "image/照片8.jpg",
+                date: "2003-06-06",
+                tracks: [
+                    "Intro",
+                    "无底洞",
+                    "夜盲症",
+                    "精彩",
+                    "失乐园",
+                    "陌生人",
+                    "沙滩",
+                    "你说",
+                    "下一站",
+                    "有问题",
+                    "爱情的路",
+                    "忘了",
+                ],
+                description: "这是一张非常时代感与都会感的专辑，让城市恋人痛澈心扉，感同身受，不光是因为Tanya穿透人心的声音，也是因为每首歌所探讨的主题都围绕在城市黑夜里每一段交织的情爱氛围，挣扎、无助、放纵、寂寞、自由、出口．．．所有都会人关于爱情、之于生活最真切的心情写照。专辑架构以Tanya的创作为主，除了Tanya本身，由黄韵仁、Kenn C、Adam担纲制作， Tanya保留在商业通俗中呈现独特专属的质感与气味，突破【记念】的经典之后，营造一种更深刻的意境，单就音乐的本质在聆听上，自然散发的产生感同身受，人性化情感力量的渲染，词意的精准与深切完全打动都会恋人的心情。整张专辑设计由Intro渐渐导入，在姚谦、小寒、易家扬等创作人独特词意文字的铺陈下，坠落爱情的无底洞，不断深陷、不断坠落，无法自拔，是一种高潮起伏的刻骨铭心；失去你，我得了夜盲症诉尽所有都会女子隐藏坚强外表下的脆弱和不安；陌生人【我不难过了 甚至真心希望你能幸福 当我了解你只活在记忆里头 我不恨你了 甚至感谢这样不期而遇 当我从你眼中发现 我已是 陌生人了】，让所有分手的恋人感同身受的共鸣；这一次特别收录诠释陶喆的沙滩，一个弹吉他爱唱歌的女生带了随身的MD到了一个海边的沙滩，一边走着一边录下自己的脚步声的前奏，然后在铺陈海浪的空间音与娓娓唱出的细腻声线中，沉浸一股淡淡blue Jazz的氛围，流连忘返之余，我们听见了Tanya全新的“沙滩”，制造了一个迥然不同的想像空间。爱情的路主流情歌的曲式，描绘女人在爱情里的无奈，白话的词意叙述，让人咀嚼其中哀伤的滋味，轻易触动人心；有问题在轻快的吉他摇滚节奏中，用爱情比喻盗版，打破现有流行乐的逻辑；你说则是国语翻唱在台从未曝光的英文专辑曲目，所有歌曲，情歌动人心弦却不矫情；快歌自由随性没有压力。蔡健雅加盟华纳的首张专辑，焕然一新的Tanya；耳目一新的音乐作品，众所期待，她，仍然是独帜一格的姿态，全新的出场，企图表现最丰富的音乐性与艺人魅力，让所有人全新从心去感受。好久不见的时间里，她经验了一段从来没有的低潮历程，陷入创作的瓶颈，写不出一首好歌的失落，对自己失去信心，失去自我肯定的方向，仿佛一切不开心、痛苦的事情迎面而来；这个世界上，没有任何绝对的事情，因为你永远不知道下一刻你会遇见什么样的人，什么样的事，你可以选择面对它、经历它、或选择逃避，我们常常总会期望自己的不安全感，可以因为外在支持的力量而被填补，然而那种来自自我内心深处的挫折与伤痛，却是面对自己的人生最深刻的考验。再和Tanya相遇，她，有了些许的转变，她写歌从房间变到了厕所；习惯已久的夜生活从夜猫子变成了早睡早起，录音配唱到了晚上8-9点，出现的是无力疲倦的声音，不再是以前唱到凌晨2-3点的schedule，同时，她结束了一段感情；却意外地相遇了另一个陌生人。于是，心境的转化是个衔接的空间，为了继续满足内心潜在的真实渴欲，Tanya放轻松自在的把自己放入生活中，心情没有太多的回想与高低，人寂寞的时侯，创造力蛮强的，尤其是在跟自己独处的时侯，会去做一些事情，不一定是解决寂寞的事，平静之后，去感觉、去创造，不停涌现的灵感，用一颗年轻的心。对于Tanya，总是在被吸引的声音拼凑对她的想像，正如她与众不同的歌声特质，创作之于Tanya来说，只是单纯的希望将自己的体验，像一个说故事的人，表达给大家．而这张专辑则是她音乐的旅程中，非常重要的记录，没有特定的准则与偏好，每一个当时，决定了每一首的创作，音乐不只把故事说好，更重要的，是必须先感动自己，才能感动所有人。因为这张专辑，感受Tanya与音乐的结合可以拥有更多变的样貌，随性的性格，来自生活的创作灵感，对外寻找新的音乐风格，没有夸张的唱腔与炫丽的编曲，真情流露真实的表现在音乐里，聆听的享受100%，没有任何一个错置的音符，感觉上就是那样自然而然的唱出来。",
+                link: "https://music.163.com/#/album?id=21276"
+            },
+            {
+                id: 14,
+                name: "Jupiter",
+                cover: "image/照片22.jpg",
+                date: "2002-07-01",
+                tracks: [
+                    "Drops of Jupiter",
+                    "Tell me",
+                    "Two Of Us",
+                    "All I Needed",
+                    "Yellow",
+                    "Sanctuary Of Love",
+                    "Just Like The Movies",
+                    "Day And Night",
+                    "Lost",
+                    "On This Earth",
+                ],
+                description: "蔡健雅买回最初三张英文创作专辑母带版权 重新数位上架 送给自已与歌迷的出道25周年礼物 带你听见在认识蔡健雅之前，你未曾听过的 Tanya出道25年，Tanya 蔡健雅的音乐生涯历经各阶段的风格演变，仍维持能量不坠的创作力，持续写下一首首关于爱、人生、情感、世界... 等不同主题的传唱金曲。但若将时间倒转，回到她成为创作歌手 (Singer/Songwriter) 的起点，在首张中文同名专辑之前，1997年在新加坡发行的《Bored》，以及接续的1999年《Luck》、2002年《Jupiter》这三张英文创作专辑，可以说是三把金钥匙，为她开启了进入华语流行乐坛的大门。蔡健雅决定买回母带版权、重新上架发行，当作是送给自己以及歌迷的出道25周年礼物。「当时没有想到，一张专辑或是一首歌的存在，会因为各种原因，有些人就再也没有办法听见这些歌曲。所以，可以延续它们的生命，让更多人听见最初的自己，对于创作者来说，意义非常重大。当然，更希望的是每个人都可以在其中找到各自喜欢的歌曲。」如今，随着这三张英文专辑重新数字上架，无论你是从何时开始认识蔡健雅，现在起都可以从她的第一张专辑、第一首创作开始，听见最初的 Tanya，细细体会她是如何从一个抱着一把吉他弹唱的酷帅女生，进化成今日的创作天后、金曲制造机。2002年，完整进化的《Jupiter》听见 Tanya 的无限可能",
+                link: "https://music.163.com/#/album?id=21273"
+            },
+            {
+                id: 15,
+                name: "I Do Believe",
+                cover: "image/照片18.jpg",
+                date: "2001-04-13",
+                tracks: [
+                    "I Do Believe(暖洋洋版)",
+                    "可以爱你真好",
+                    "Why",
+                    "冲动",
+                    "Day & Night",
+                    "跟你借的幸福",
+                    "女人的说法",
+                    "不够完美",
+                    "变卖",
+                    "平凡之歌",
+                    "I Do Believe(Believer Mix星光灿烂版)",
+                ],
+                description: "Tanya蔡健雅最新生活创作单曲《I Do Believe》，沉淀一年多，Tanya再度交出一张真诚动人的成绩单。这次新专辑，深深嗅到一股轻松喻快而甜美的味儿，就像专辑名称《I Do Believe》一般，坚定而充满希望，虽然会有哀愁，依然勇敢的迎向人生光明面的乐章。在这个春雨与哀愁都多的四月，听了Tanya的暖音乐仿佛幻想有抹暖暖的阳光鼓励着空气中茫然坠落的尘埃，生活突然间变得如此美丽而平静，Tanya的音乐与声音，总能抚平烦乱，带来安定感，让世界多了一个世界。这次《I Do Believe》专辑中收录了7首Tanya的创作，其中包含一首中文词。而且在这张专辑中，蔡健雅男友Lupo包办了五首歌的制作，称得上是俩人的“爱情结晶”。在脆弱的时候 在怀疑的时候 听《I Do Believe》 让人重新拥有了和世界和解的力量和让痛苦释怀的理由Tanya最新创作单曲《I Do Believe》，充分表达了整张专辑的创作精神。“相信真爱存在”的信念，深深抚慰着这个充满变化与怀疑的年代。这个想法是Tanya的生活有感，在DEMO中以英文和一把吉他创作出来，再由一向与Tanya默契极佳的名填词人姚谦改成中文歌词而诞生。Tanya说“生活周遭有很多朋友，不论单身或恋爱中，都对爱情的未来没有信心，甚至不敢承认自己这辈子是真爱过或被爱过。”Tanya想借由音乐的感染来鼓励自己与大家就算有一天所爱的人无法在身边，不必哀伤，就让已拥有过的爱的光辉，继续照耀着我们的生命，真爱的力量永不熄灭。",
+                link: "https://music.163.com/#/album?id=21285"
+            },
+            {
+                id: 16,
+                name: "记念",
+                cover: "image/照片19.jpg",
+                date: "2000-03-23",
+                tracks: [
+                    "你的温度",
+                    "记念",
+                    "太多",
+                    "愿意渺小",
+                    "天之美",
+                    "好想放假",
+                    "True Love",
+                    "体会",
+                    "伸伸懒腰",
+                    "漂亮一点",
+                ],
+                description: "《记念》，写下Tanya在流行乐坛的第二页开始，这首由姚谦改写自Tanya英文原创的歌词，描述了每个人生命旅程中，一段段关於爱情的死去与重生，有认识爱情后的体会、有事过境迁的释怀，作词人姚谦忆起当初听到Tanya的demo时让他顿时红了眼眶，随后用一天的时间完成这首绝美的词作，类似这样的经验，让所有听过这首歌的人，交换传递着彼此的感动，Tanya低回盘旋如泣如诉的音色，深深牵动着每个听者的心，勾起一段段心灵深处的记忆，在＜呼吸＞之后，又一次令人动容。用一年的时间完成这张众所注目的作品，没有刻意向市场靠拢也没有为改变而改变，只是诚实的记录了Tanya这段日子以来对音乐的执着与想法：＜记念＞、＜体会＞、＜True Love＞、＜伸伸懒腰＞、＜我想放假＞六首Tanya的创作中，还包括了第一次嚐试写中文词的＜太多＞。丰富多元的曲风是这张专辑最大的特色，除了抒情简约的流行曲式和Tanya向来擅长的民谣摇滚之外、更包涵了60年代的复古摇滚、R&B节奏蓝调、甚至Cha Cha都融合在此张专辑里，多元的风貌更添音乐性。",
+                link: "https://music.163.com/#/album?id=21288"
+            },
+            {
+                id: 17,
+                name: "LUCK",
+                cover: "image/照片20.jpg",
+                date: "1999-03-01",
+                tracks: [
+                    "Luck",
+                    "Drive!",
+                    "Don’t You Dare",
+                    "All Right",
+                    "Inside Out",
+                    "Let You Down",
+                    "Space Out (An Interlude)",
+                    "Outer Space ,Shuttles And Satellites",
+                    "Cipher",
+                    "Everything is About You",
+                    "You",
+                    "(Next Time Around) I Won’t Feel The Same",
+                    "The Wicked Signs Of Trying To Be A Superstar",
+                ],
+                description: "1999年，挥洒自我的《Luck》听见 Tanya蔡健雅的风格确立《Luck》可以说是Tanya第一张专辑持续创作的延伸。其中收录了几首在首张中文专辑中的歌曲，像是〈Alright〉(好无聊)、〈Ciper〉(影子)、〈You〉(靠边停)，同时也收录了几首在蔡健雅第二张中文专辑中的歌曲，像是〈Luck〉(好想放假)、〈(Next Time Around) I Won’t Feel The Same〉(体会)，还有为了庆祝考上驾照写下的〈Drive!〉(伸伸懒腰)。Tanya 在《Luck》中展现了更丰富完整的创作力，也更确立自己的风格、让属于自己的音乐面貌更加立体化。而专辑中还有特别值得一提的，是百老汇音乐剧风格的〈The Wicked Signs Of Trying To Be A Superstar〉。当时 Tanya 正在美国洛杉矶的 MI 音乐学院进修时，找了陶喆来制作这首歌曲。如今的天王天后，当年都还是备受瞩目的新星，就一起在其中玩出了精彩的火花，无论是编曲或是演唱，都让人惊喜连连。由于当时《Luck》实体仅在新加坡当地发行，所以对许多乐迷来说，也算是终于有机会一窥堂奥。",
+                link: "https://music.163.com/#/album?id=21290"
+            },
+            {
+                id: 18,
+                name: "Tanya 蔡健雅",
+                cover: "image/照片24.jpg",
+                date: "1999-01-08",
+                tracks: [
+                    "好无聊",
+                    "呼吸",
+                    "你快走开",
+                    "与你无关",
+                    "无所谓",
+                    "余兴节目",
+                    "最后一个烦恼",
+                    "想你",
+                    "影子",
+                    "靠边停"
+                ],
+                description: "爱情世界里，可以多寂寞吗？让蔡健雅告诉你！用自己创作的歌曲，唱出都会城市中，在人心中，藏处的记忆。无聊的心情，呼吸的思绪，想你的曾经。在Tanya的歌声中，你将听见，所有，真实的，心情。与，一个听过就忘不了的声音。",
+                link: "https://music.163.com/#/album?id=21294"
+            },
+            {
+                id: 19,
+                name: "Bored",
+                cover: "image/照片17.jpg",
+                date: "1997-08-01",
+                tracks: [
+                    "Bored",
+                    "The Yes Yes Song",
+                    "My Colour TV Set",
+                    "Joni (It's Friday)",
+                    "I Don't Know Where I Stand",
+                    "You Sorry Ass!!",
+                    "Ashes",
+                    "My Friend",
+                    "Forgotten",
+                    "So How?",
+                    "Until Next Time",
+                    "My Friend",
+                ],
+                description: "1997年，掷地有声的《Bored》听见Tanya蔡健雅的灵光初現Tanya 自称在创作《Bored》专辑时，还不懂什么乐理，只是凭着一股直觉，边弹边唱将当时的情绪跟故事记录下来，所以在其中会有很多不按常规的和弦行进，但仍然谱成了旋律，在开场曲〈Bored〉中就充份展现了这样的特色。但这样的与众不同的创作模式，却让她初试啼声就备受瞩目，唱片公司也将这张专辑当作选曲库。许茹芸《我依然爱你》专辑的收尾曲〈Ending〉就是翻唱自〈Ashes〉，这也是蔡健雅创作在华语乐坛的初登场。伊能静也翻唱了〈So How〉成为〈续杯〉。当然还有更多的翻作，都留在蔡健雅自己的中文专辑。像是标记她早期风格的〈My Color TV Set〉后来唱成了〈余兴节目〉，致敬偶像Joni Michell的〈Joni, It’s Friday〉成了〈想你〉，还有充满Alanis Morissette那种愤怒女声的〈You Sorry Ass〉翻作了〈你快走开〉。相较于中文歌曲较注重情境背景的修辞，英文歌曲对于情绪的表达往往更直接利落。这也是在聆听《Bored》专辑时，值得去细细品味的地方。",
+                link: "https://music.163.com/#/album?id=21298"
+            }
+        ];
+
+        // 确保DOM加载完成后执行
+        $(document).ready(function() {
+            // 打开悬浮窗
+            function openModal(albumId) {
+                const album = albums.find(a => a.id === albumId);
+                if (!album) return;
+                
+                let tracksHtml = '';
+                if (album.tracks && album.tracks.length > 0) {
+                    tracksHtml = `
+                        <div class="tracks-section">
+                            <h3>曲目列表</h3>
+                            <ul>
+                                ${album.tracks.map((track, index) => `<li>${index + 1}. ${track}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                let linkHtml = '';
+                if (album.link) {
+                    linkHtml = `
+                        <div class="listen-button-container">
+                            <div class="modal-link">
+                                <a href="${album.link}" target="_blank">点击此处聆听专辑</a>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // 使用jQuery填充内容并显示悬浮窗
+                $('#modalAlbumInfo').html(`
+                    <img src="${album.cover}" alt="${album.name}" class="modal-cover">
+                    <h2 class="modal-title">${album.name}</h2>
+                    <p class="modal-date">发行日期：${album.date || '未知'}</p>
+                    <div class="tracks-and-button-container">
+                        ${tracksHtml}
+                        ${linkHtml}
+                    </div>
+                    <div class="description-section">
+                        <h3>专辑介绍</h3>
+                        <div class="modal-description">${album.description || '暂无专辑介绍'}</div>
+                    </div>
+                `);
+                
+                $('#albumModal').css('display', 'block');
+            }
+
+            // 关闭悬浮窗
+            function closeModal() {
+                $('#albumModal').css('display', 'none');
+            }
+
+            // 事件监听器 - 使用jQuery的事件委托
+            $(document).on('click', '.record-item', function() {
+                const albumId = parseInt($(this).data('album-id'));
+                openModal(albumId);
+            });
+
+            // 关闭按钮事件
+            $('.close').on('click', closeModal);
+
+            // 点击模态框外部关闭
+            $(window).on('click', function(event) {
+                if ($(event.target).is('#albumModal')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+    </body>
+    </html>

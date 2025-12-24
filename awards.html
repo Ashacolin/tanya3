@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>获得荣誉 - Tanya蔡健雅</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 获得荣誉页面专用样式 */
+        .awards-container {
+            padding: 150px 0 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title h1 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .headline {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            color: #e74c3c;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 3px;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        /* 视频展示区域 */
+        .video-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .video-section h3 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .video-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .video-item:hover .video-overlay {
+            opacity: 1;
+        }
+
+        /* 奖项窗口区域 */
+        .awards-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .award-window {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .award-window h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #e74c3c;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e74c3c;
+        }
+
+        .award-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .award-group {
+            margin-bottom: 30px;
+        }
+
+        .award-group h4 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color: #333;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .award-entry {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .award-entry .year {
+            font-weight: 700;
+            font-size: 20px;
+            color: #e74c3c;
+            margin-bottom: 8px;
+        }
+
+        .award-entry .category {
+            font-weight: 600;
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .award-entry .work {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .award-entry .result {
+            font-weight: 700;
+            font-size: 18px;
+            color: #27ae60;
+        }
+
+        .award-entry .result.nominated {
+            color: #f39c12;
+        }
+
+        /* 自定义滚动条 */
+        .award-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .award-list::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+        }
+
+        .award-list::-webkit-scrollbar-thumb {
+            background: rgba(231, 76, 60, 0.5);
+            border-radius: 4px;
+        }
+
+        .award-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(231, 76, 60, 0.8);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            /* 调整容器内边距 */
+            .awards-container {
+                padding: 120px 20px 50px;
+            }
+            
+            /* 调整页面标题 */
+            .page-title h1 {
+                font-size: 42px;
+                letter-spacing: 1px;
+            }
+            
+            /* 调整醒目头条 */
+            .headline {
+                font-size: 32px;
+                letter-spacing: 2px;
+                margin-bottom: 30px;
+            }
+            
+            /* 调整视频区域 */
+            .video-section {
+                padding: 25px;
+            }
+            
+            /* 调整视频网格 */
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+            
+            /* 调整视频图片高度 */
+            .video-item img {
+                height: 180px;
+            }
+            
+            /* 调整奖项窗口区域 */
+            .awards-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            /* 调整奖项窗口内边距 */
+            .award-window {
+                padding: 20px;
+            }
+            
+            /* 调整奖项条目样式 */
+            .award-entry {
+                padding: 15px;
+            }
+            
+            /* 调整奖项条目内的字体大小 */
+            .award-entry .year, .award-entry .category {
+                font-size: 18px;
+            }
+            
+            .award-entry .work, .award-entry .result {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* 进一步调整容器内边距 */
+            .awards-container {
+                padding: 100px 15px 40px;
+            }
+            
+            /* 进一步调整页面标题 */
+            .page-title h1 {
+                font-size: 36px;
+                letter-spacing: 1px;
+            }
+            
+            /* 进一步调整醒目头条 */
+            .headline {
+                font-size: 24px;
+                letter-spacing: 1px;
+                margin-bottom: 20px;
+            }
+            
+            /* 调整视频区域 */
+            .video-section {
+                padding: 20px;
+            }
+            
+            /* 调整视频区域标题 */
+            .video-section h3 {
+                font-size: 20px;
+            }
+            
+            /* 调整视频网格 */
+            .video-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            
+            /* 调整视频图片高度 */
+            .video-item img {
+                height: 150px;
+            }
+            
+            /* 调整视频覆盖层文字大小 */
+            .video-overlay {
+                font-size: 16px;
+                padding: 15px;
+            }
+            
+            /* 调整奖项窗口内边距 */
+            .award-window {
+                padding: 15px;
+            }
+            
+            /* 调整奖项窗口标题 */
+            .award-window h3 {
+                font-size: 22px;
+            }
+            
+            /* 调整奖项组标题 */
+            .award-group h4 {
+                font-size: 20px;
+                padding: 10px;
+            }
+            
+            /* 调整奖项条目内边距 */
+            .award-entry {
+                padding: 12px;
+                margin-bottom: 15px;
+            }
+            
+            /* 进一步调整奖项条目内的字体大小 */
+            .award-entry .year, .award-entry .category {
+                font-size: 17px;
+            }
+            
+            .award-entry .work, .award-entry .result {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 音乐背景装饰元素 -->
+    <div class="music-background">
+        <div class="music-note">♪</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <!-- 添加更多音符 -->
+        <div class="music-note">♩</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♩</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♩</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♫</div>
+        <div class="music-note">♪</div>
+        <div class="music-note">♬</div>
+        <div class="music-note">♩</div>
+        <!-- 乐器装饰 -->
+        <div class="guitar-shape"></div>
+        <div class="drum-shape"></div>
+        <div class="mic-shape"></div>
+        <div class="piano-keys">
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="works.html">作品介绍</a></li>
+                <li><a href="journey.html">创作历程</a></li>
+                <li><a href="awards.html" class="active">获得荣誉</a></li>
+                <li><a href="reviews.html">其他</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="awards-container">
+        <!-- Awards标题 -->
+        <div class="page-title">
+            <h1>Awards</h1>
+        </div>
+
+        <!-- 醒目头条 -->
+        <div class="headline">四获金曲奖最佳华语女歌手奖</div>
+
+        <!-- 视频展示区域 -->
+        <div class="video-section">
+            <h3>点击观看获奖瞬间</h3>
+            <div class="video-grid">
+                <div class="video-item" data-video="video/第17届金曲奖.mp4">
+                    <img src="image/照片33.jpg" alt="第17届金曲奖">
+                    <div class="video-overlay">点击观看获奖瞬间</div>
+                </div>
+                <div class="video-item" data-video="video/第19届金曲奖.mp4">
+                    <img src="image/照片34.jpg" alt="第19届金曲奖">
+                    <div class="video-overlay">点击观看获奖瞬间</div>
+                </div>
+                <div class="video-item" data-video="video/第23届金曲奖.mp4">
+                    <img src="image/照片35.jpg" alt="第23届金曲奖">
+                    <div class="video-overlay">点击观看获奖瞬间</div>
+                </div>
+                <div class="video-item" data-video="video/第33届金曲奖.mp4">
+                    <img src="image/照片36.jpg" alt="第33届金曲奖">
+                    <div class="video-overlay">点击观看获奖瞬间</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 奖项窗口区域 -->
+        <div class="awards-section">
+            <!-- 金曲奖获奖/提名 -->
+            <div class="award-window">
+                <h3>金曲奖获奖/提名</h3>
+                <div class="award-list">
+                    <!-- 获奖部分 -->
+                    <div class="award-group">
+                        <h4>获奖</h4>
+                        <div class="award-entry">
+                            <div class="year">2022</div>
+                            <div class="category">第33届台湾金曲奖年度专辑奖</div>
+                            <div class="work">DEPART</div>
+                            <div class="result">获奖</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2022</div>
+                            <div class="category">第33届台湾金曲奖最佳华语女歌手奖</div>
+                            <div class="work">DEPART</div>
+                            <div class="result">获奖</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2022</div>
+                            <div class="category">第33届台湾金曲奖最佳华语专辑奖</div>
+                            <div class="work">DEPART</div>
+                            <div class="result">获奖</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2022</div>
+                            <div class="category">第33届台湾金曲奖最佳演唱录音专辑奖</div>
+                            <div class="work">DEPART</div>
+                            <div class="result">获奖</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2012</div>
+                            <div class="category">第23届台湾金曲奖最佳国语女歌手奖</div>
+                            <div class="work">说到爱</div>
+                            <div class="result">获奖</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2008</div>
+                            <div class="category">第19届台湾金曲奖最佳国语女歌手奖</div>
+                            <div class="work">Goodbye & Hello</div>
+                            <div class="result">获奖</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2008</div>
+                            <div class="category">第19届台湾金曲奖最佳专辑制作人奖</div>
+                            <div class="work">Goodbye & Hello</div>
+                            <div class="result">获奖</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2006</div>
+                            <div class="category">第17届台湾金曲奖最佳国语女演唱人奖</div>
+                            <div class="work">双栖动物</div>
+                            <div class="result">获奖</div>
+                        </div>
+                    </div>
+
+                    <!-- 提名部分 -->
+                    <div class="award-group">
+                        <h4>提名</h4>
+                        <div class="award-entry">
+                            <div class="year">2025</div>
+                            <div class="category">第36届台湾金曲奖最佳华语女歌手奖</div>
+                            <div class="work">不够善良的我们</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2022</div>
+                            <div class="category">第33届台湾金曲奖年度歌曲奖</div>
+                            <div class="work">Bluebirds</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2022</div>
+                            <div class="category">第33届台湾金曲奖最佳专辑制作人奖</div>
+                            <div class="work">DEPART</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2022</div>
+                            <div class="category">第33届台湾金曲奖最佳作曲人奖</div>
+                            <div class="work">Bluebirds</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2019</div>
+                            <div class="category">第30届台湾金曲奖最佳作曲人奖</div>
+                            <div class="work">遗书</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2016</div>
+                            <div class="category">第27届台湾金曲奖最佳国语专辑奖</div>
+                            <div class="work">失语者</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2016</div>
+                            <div class="category">第27届台湾金曲奖最佳国语女歌手奖</div>
+                            <div class="work">失语者</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2016</div>
+                            <div class="category">第27届台湾金曲奖最佳演唱录音专辑奖</div>
+                            <div class="work">失语者</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2016</div>
+                            <div class="category">第27届台湾金曲奖最佳专辑制作人奖</div>
+                            <div class="work">失语者</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2016</div>
+                            <div class="category">第27届台湾金曲奖最佳作曲人奖</div>
+                            <div class="work">失语者</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2014</div>
+                            <div class="category">第25届台湾金曲奖最佳国语女歌手奖</div>
+                            <div class="work">天使与魔鬼的对话</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2012</div>
+                            <div class="category">第23届台湾金曲奖最佳国语专辑奖</div>
+                            <div class="work">说到爱</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2012</div>
+                            <div class="category">第23届台湾金曲奖年度歌曲奖</div>
+                            <div class="work">说到爱</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2012</div>
+                            <div class="category">第23届台湾金曲奖最佳作曲人奖</div>
+                            <div class="work">说到爱</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2012</div>
+                            <div class="category">第23届台湾金曲奖最佳编曲人奖</div>
+                            <div class="work">说到爱</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2009</div>
+                            <div class="category">第21届台湾金曲奖最佳国语专辑奖</div>
+                            <div class="work">若你碰到他</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2009</div>
+                            <div class="category">第21届台湾金曲奖最佳国语女歌手奖</div>
+                            <div class="work">若你碰到他</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2009</div>
+                            <div class="category">第21届台湾金曲奖最佳专辑制作人奖</div>
+                            <div class="work">若你碰到他</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2009</div>
+                            <div class="category">第21届台湾金曲奖最佳作曲人奖</div>
+                            <div class="work">抛物线</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2009</div>
+                            <div class="category">第20届台湾金曲奖最佳国语女歌手奖</div>
+                            <div class="work">My Space</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2008</div>
+                            <div class="category">第19届台湾金曲奖最佳国语专辑奖</div>
+                            <div class="work">Goodbye & Hello</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2008</div>
+                            <div class="category">第19届台湾金曲奖年度歌曲奖</div>
+                            <div class="work">达尔文</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2008</div>
+                            <div class="category">第19届台湾金曲奖最佳作曲人奖</div>
+                            <div class="work">空白格</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2006</div>
+                            <div class="category">第17届台湾金曲奖最佳国语专辑奖</div>
+                            <div class="work">双栖动物</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2006</div>
+                            <div class="category">第17届台湾金曲奖最佳专辑制作人奖</div>
+                            <div class="work">双栖动物</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2004</div>
+                            <div class="category">第15届台湾金曲奖最佳国语女演唱人奖</div>
+                            <div class="work">陌生人</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2002</div>
+                            <div class="category">第13届台湾金曲奖最佳国语女歌手奖</div>
+                            <div class="work">I Do Believe</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2002</div>
+                            <div class="category">第13届台湾金曲奖最佳作曲人奖</div>
+                            <div class="work">打错了</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                        <div class="award-entry">
+                            <div class="year">2000</div>
+                            <div class="category">第11届台湾金曲奖最佳新人奖</div>
+                            <div class="work">呼吸</div>
+                            <div class="result nominated">提名</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 其他奖项 -->
+            <div class="award-window">
+                <h3>其他奖项 <span style="font-size: 0.8em; color: #666;">（仅展示部分）</span></h3>
+                <div class="award-list">
+                    <div class="award-entry">
+                        <div class="year">2025</div>
+                        <div class="category">第3届浪潮音乐大赏最佳女歌手奖</div>
+                        <div class="work">不够善良的我们</div>
+                    </div>
+                    <div class="award-entry">
+                        <div class="year">2024</div>
+                        <div class="category">第59届台湾电视金钟奖戏剧节目原创歌曲奖</div>
+                        <div class="work">芬兰距离</div>
+                    </div>
+                    <div class="award-entry">
+                        <div class="year">2024</div>
+                        <div class="category">第29届釜山国际电影节亚洲内容大奖&全球流媒体大奖最佳原创音乐</div>
+                        <div class="work">不够善良的我们</div>
+                    </div>
+                    <div class="award-entry">
+                        <div class="year">2021</div>
+                        <div class="category">亚洲流行音乐大奖2021年度TOP20专辑</div>
+                        <div class="work">DEPART</div>
+                    </div>
+                    <div class="award-entry">
+                        <div class="year">2014</div>
+                        <div class="category">2014 hito流行音乐奖hito制作人奖</div>
+                        <div class="work">天使与魔鬼的对话</div>
+                    </div>
+                    <div class="award-entry">
+                        <div class="year">2012</div>
+                        <div class="category">第12届音乐风云榜年度盛典最佳制作人奖</div>
+                        <div class="work">说到爱</div>
+                    </div>
+                    <div class="award-entry">
+                        <div class="year">2003</div>
+                        <div class="category">2003音乐之声中国TOP排行榜港台年度金曲</div>
+                        <div class="work">无底洞</div>
+                    </div>
+                    <div class="award-entry">
+                        <div class="year">2000</div>
+                        <div class="category">中国时报票选十大中文专辑</div>
+                        <div class="work">Tanya蔡健雅</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频播放器模态框 -->
+    <div id="videoModal" class="video-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="closeBtn" class="close-btn">×</span>
+            </div>
+            <div class="modal-body">
+                <video id="modalVideo" width="100%" height="auto" controls>
+                    <source id="videoSource" src="" type="video/mp4">
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 视频播放功能
+        const videoItems = document.querySelectorAll('.video-item');
+        const videoModal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+        const videoSource = document.getElementById('videoSource');
+        const closeBtn = document.getElementById('closeBtn');
+
+        // 打开视频模态框
+        videoItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const videoSrc = item.getAttribute('data-video');
+                
+                // 只有当视频源不同时才重新加载
+                if (videoSource.getAttribute('src') !== videoSrc) {
+                    videoSource.setAttribute('src', videoSrc);
+                    modalVideo.load();
+                }
+                
+                videoModal.style.display = 'block';
+            });
+        });
+
+        // 关闭视频模态框
+        document.getElementById('closeBtn').addEventListener('click', () => {
+            modalVideo.pause();
+            videoModal.style.display = 'none';
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                modalVideo.pause();
+                videoModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
